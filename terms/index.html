@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#08111a" />
+    <meta name="description" content="Terms of Use for enoch.goodcode.ca and the pilot terms that apply to any Enoch pilot. Ontario law applies." />
+    <link rel="canonical" href="https://enoch.goodcode.ca/terms/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Enoch" />
+    <meta property="og:title" content="Enoch | Terms of Use and Pilot Terms | Enoch" />
+    <meta property="og:description" content="Terms of Use for enoch.goodcode.ca and the pilot terms that apply to any Enoch pilot. Ontario law applies." />
+    <meta property="og:url" content="https://enoch.goodcode.ca/terms/" />
+    <meta property="og:image" content="https://enoch.goodcode.ca/og-image.jpg" />
+    <meta property="og:image:alt" content="Enoch: tamper-evident records for regulated enterprises" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Enoch | Terms of Use and Pilot Terms | Enoch" />
+    <meta name="twitter:description" content="Terms of Use for enoch.goodcode.ca and the pilot terms that apply to any Enoch pilot. Ontario law applies." />
+    <meta name="twitter:image" content="https://enoch.goodcode.ca/og-image.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enoch.goodcode.ca/#organization",
+      "name": "The Good Code Company Inc.",
+      "url": "https://goodcode.ca/",
+      "email": "enoch@goodcode.ca",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Toronto",
+        "addressRegion": "Ontario",
+        "addressCountry": "CA"
+      },
+      "sameAs": [
+        "https://goodcode.ca/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://enoch.goodcode.ca/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What exactly goes on Hedera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A SHA-256 hash computed over a canonical package containing the record bytes and a metadata envelope with the record ID, event type, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. Document contents, filenames, and personal data stay on the private side and do not go on the ledger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a successful verification prove?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It proves that the supplied record is byte-identical to the record anchored at the Hedera consensus time. It does not prove that the content was truthful or establish authorship beyond custody of the signing key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who controls the anchoring keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The customer. Enoch cannot create or sign records on a customer's behalf. This prevents a vendor insider from silently fabricating a customer record and stamping it as genuine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are corrections handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A correction becomes a new, superseding record that is anchored separately. The original remains visible and the version chain preserves the complete history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Enoch prove that every event was logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The customer defines what their existing systems send to the private instance, and Enoch anchors what that instance receives. It cannot prove the completeness of events that were never submitted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can an auditor verify a record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The evidence export is designed to include the original record bytes, associated metadata, canonicalization specification, hash algorithm, anchored digest, signer account and public-key data, Hedera network, HCS topic, message sequence number, and consensus timestamp. The auditor recomputes the digest with standard tooling or the published verifier, then checks the referenced message through a compatible mirror node that retains it. No Enoch account, permission, or service dependency is required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if SHA-256 becomes unsuitable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The design supports re-anchoring under a stronger algorithm while preserving the original anchor and its timestamp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do customer records live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In customer-controlled systems. Enoch is designed not to hold record contents, so its employees and contractors cannot access them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a customer deletes a record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The local record can be deleted under the customer's retention or expungement policy. The public anchor remains as an orphan proof that something existed at a time, but it reveals no content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if The Good Code Company fails or is acquired?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Customer records remain with the customer. Old anchors remain verifiable through the public ledger without Enoch or The Good Code Company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What could Enoch provide under subpoena?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enoch runs inside the customer's environment and is designed to hold no customer record contents on any vendor system. It therefore has no record content to produce. Operational and account metadata policies will be documented before launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can customers export and leave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The design permits export at any time. Verification of old anchors continues through the public ledger after exit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does an Enoch deployment consist of?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The same components in both editions: a private Hedera instance running in the customer's environment, modular microservices that bridge it to the public mainnet and connect the customer's existing systems to their private network, and a verification dashboard. Where the customer wants onsite server nodes for the private network, the hardware can be included. It connects to existing systems rather than replacing them. What differs is who does the work: on the Enterprise Version the Enoch team sets up, integrates, and manages it; on the Community Version the customer's own team does."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which integrations are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None have shipped. Integrations will be listed here only after they ship, not as roadmap promises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long will implementation take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each deployment is customized: the bridge microservices and the connections to existing systems are fitted to the customer's environment. No firm implementation timeline is claimed before pilots produce evidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens during a Hedera outage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Events queue locally and anchor after recovery. The interval before anchoring is a real exposure window and will be documented in the system's operating guidance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What administration is required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keys stay with the customer either way, and role-based access is planned for both editions. Under the Enterprise Version, the Enoch team administers the system day to day as part of the pilot. Under the Community Version, your own team administers it; avoiding dedicated Enoch headcount there is a design goal, not a proven result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What service level and support are offered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enterprise pilots are operated by the Enoch team under a service level agreement set out in the pilot agreement, covering the running of the system for the pilot period. The Community Version is self-managed and carries no SLA and no vendor support. Standard published SLA terms for a general Enterprise release are not final and will be published before that launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will Enoch cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pricing is not finalized and will be published before launch. The Community Version will be open source when it is published, so running it yourself will carry no license fee. It is not released yet. Enoch will not hide per-seat charges. Total cost of ownership will be stated as one clear number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who pays Hedera network fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hedera Consensus Service fees are HBAR-denominated and, at current network rates, are a fraction of a cent per anchor. Enoch's published pricing will state plainly who pays them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a minimum commitment or onboarding fee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No minimum commitment, contract term, or onboarding fee is set. Those terms will be published before launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will there be a pilot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Pilots run on the Enterprise Version: the Enoch team sets up, integrates, deploys, and manages Enoch in the customer's environment under an SLA for the pilot period. Scope, qualification, duration, and cost are agreed per pilot and are not yet standardized."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are signing keys managed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keys are generated in your environment and never leave it. We recommend multi-signature (M-of-N) so no single person can sign alone. Key rotation is supported: old proofs remain verifiable under the retired key. If a key holder leaves, their key is revoked and replaced without affecting existing anchors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we lose a signing key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With multi-signature, losing one key does not block signing as long as the threshold (M) is still met. Lost keys are revoked and replaced. We strongly recommend secure backups and a documented recovery procedure, which we help you set up during the pilot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a verification mismatch look like?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The verifier shows NO MATCH with the expected and computed fingerprints side by side. A mismatch means the record differs from what was anchored, even by one character. Common innocent causes include re-saving a file, format migration, or metadata changes. The verifier does not accuse; it reports. Your team investigates using the version history Enoch maintains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is alerted on a mismatch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alerting rules are configured per customer during setup. Typically the record owner and a designated reviewer are notified. Enoch does not automatically notify external parties."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can someone guess my record from its public fingerprint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fingerprint (SHA-256 hash) cannot be reversed to reveal the original. However, if a record is very short and predictable (for example, a single word like \"approved\"), someone who guesses the content could compute the same fingerprint and confirm their guess. This is a known property of hashing, not a flaw in Enoch specifically. For sensitive short records, we recommend including enough context to make guessing impractical. What also remains visible is timing: anyone can see when your firm anchors, though not what was anchored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What metadata is visible on the public ledger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each anchor includes the fingerprint, a timestamp, and the signer's public key identifier. No record contents, filenames, or descriptions are published. An observer can see that your firm anchored something at a given time, but cannot tell what it was."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "If I only record some things, could the gaps be used against me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enoch proves what was recorded and when. It cannot prove that something unrecorded happened, or that a gap means nothing occurred. If you record selectively, be aware that an auditor or opposing party could ask why certain records exist and others do not. We recommend a clear, written policy for what gets recorded, applied consistently. Enoch does not decide this for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long between an event and its anchor? Could someone alter a record before it is anchored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this is the pre-anchor window, and it is real. Between the moment an event is captured and the moment its fingerprint reaches the public ledger, a privileged insider with access to your systems could theoretically alter or delete the record. The window is typically minutes (depending on batching settings), not hours, but it is not zero. Enoch does not yet include tamper detection for this window. Capture is designed to happen as close to the source event as possible, and connector activity itself is logged, but a determined administrator could interfere before anchoring. This limitation will be documented in detail before launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Enoch run without the public ledger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as designed. The public ledger is what makes verification independent: anyone can check a proof without trusting Enoch or your firm. A private-only version would require trusting whoever operates it, which defeats the purpose. If your policy prohibits public ledgers, Enoch is not a fit today. We are open about this because it matters for regulated buyers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has a court accepted Enoch-verified evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No court acceptance is claimed. Hedera consensus timestamps have finality in seconds, but their legal authority varies by jurisdiction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has a regulator or auditor endorsed Enoch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enoch claims no endorsement from the Law Society of Ontario, the CRA, any regulator, or any auditor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Enoch hold certifications or independent audits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No certifications are held. No security audit or privacy impact assessment has been completed. The system is intended to receive an independent security audit before launch, and the reports are intended to be published."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Enoch provide legal opinions or expert witnesses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enoch is designed to support authentication of electronic records. It does not provide legal opinions or expert-witness services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is behind Enoch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Good Code Company, a founder-funded systems company based in Toronto with team members distributed worldwide. Enoch is in development. Pilot discussions are underway with our own projects, and no live pilot deployment is running yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Enoch carry insurance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No insurance coverage is claimed. Coverage decisions will be disclosed before commercial launch."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>Terms of Use and Pilot Terms | Enoch</title>
+    <link rel="stylesheet" href="/assets/enoch.css" />
+  <!-- Google Analytics loads only after consent, see /assets/consent.js (audit fix B4) -->
+  <script src="/assets/consent.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <nav class="site-nav anim" style="--d:0s" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="wordmark" href="/" aria-label="Enoch, back to home">
+          <span class="name">ENOCH</span>
+          <span class="tag">private data · <em class="accent-serif">public proof</em></span>
+        </a>
+        <div class="nav-links">
+          <span class="nav-status" aria-hidden="true">HCS / MAINNET / RECORDING</span>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#capabilities">Capabilities</a>
+          <a href="/#editions">Editions</a>
+          <a href="/#limitations">Limitations</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/pilot/">Apply</a>
+          <a class="button nav-cta nav-toggle" href="/simplify/">Simplified</a>
+          <a class="button nav-cta" href="mailto:enoch@goodcode.ca?subject=Enoch%20inquiry">Contact</a>
+        </div>
+        <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
+      </div>
+    </nav>
+
+    <div class="nav-menu" id="nav-menu" aria-label="Menu"></div>
+
+    <main id="top">
+
+      <section class="section" aria-labelledby="terms-title">
+        <div class="container legal">
+          <div class="section-head"><span class="section-index">LEGAL</span><p class="section-label">Terms of Use and Pilot Terms</p></div>
+          <h1 id="terms-title">Terms of Use and Pilot Terms</h1>
+          <p class="section-intro">The terms for using this site, and the terms that apply to any Enoch pilot.</p>
+
+          <h2>Part 1: Terms of Use for this site</h2>
+          <h3>1. Who we are</h3>
+          <p>This website is operated by The Good Code Company Inc., a federal corporation in Canada.</p>
+          <ul>
+            <li>Legal name: The Good Code Company Inc.</li>
+            <li>Federal corporation number: 1833888-4</li>
+            <li>Ontario corporation number: 1001802749</li>
+            <li>Location: Toronto, Ontario, Canada</li>
+            <li>Contact: <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a></li>
+          </ul>
+          <p>When these Terms say "we", "us", or "our", they mean The Good Code Company Inc., operator of Enoch. When they say "you", they mean a visitor to enoch.goodcode.ca.</p>
+          <h3>2. What Enoch is, and what it is not</h3>
+          <p>Enoch is a tamper-evident records system, in development and pre-launch. It is described on this site and at goodcode.ca. Pilot discussions are underway with our own projects, including Find Your Grants as the first pilot client once it is launched and has transactions. No live pilot deployment is running yet.</p>
+          <p>Enoch has no customers in live deployment, no certifications, no security audit, no privacy impact assessment, no court acceptance, and no regulator endorsement. No regulator has endorsed it. Nothing on this site is a promise that Enoch is available, or that it will be available by a particular date, or that it will work in a particular way for a particular use.</p>
+          <p>Enoch does not prove that a record is true. It proves, if a record was anchored, whether that record has changed since anchoring. It does not prove completeness, it does not prove that a record was created, and it does not replace the systems of record you already use.</p>
+          <h3>3. Accepting these Terms</h3>
+          <p>By using this site, you accept these Terms. If you do not accept them, do not use this site.</p>
+          <h3>4. What you may do</h3>
+          <p>You may read this site, link to it, and quote it with attribution. You may contact us at <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>. You may use the "TRY THE PROOF" SHA-256 widget in your own browser to recompute the example hash.</p>
+          <h3>5. What you may not do</h3>
+          <p>You may not:</p>
+          <ul>
+            <li>copy the site design, text, or code and present it as your own work</li>
+            <li>use the site to send spam, malware, or unsolicited bulk messages</li>
+            <li>try to access parts of the site or its hosting that are not made public</li>
+            <li>use the site, or the Enoch name, to claim a certification, endorsement, or live deployment that does not exist</li>
+            <li>use the site in a way that breaks any law</li>
+          </ul>
+          <h3>6. The verification receipt</h3>
+          <p>The verification receipt shown on this site is an example, unless it links to a real HashScan record. The SHA-256 digest in the example verifies exactly for the record string shown. A Hedera topic, sequence, or timestamp shown in an example receipt is illustrative only, unless it links to a live record on HashScan or a named mirror node that resolves.</p>
+          <p>Do not rely on an example receipt as proof of a live anchoring. A live verification requires a real Hedera topic, a real message, and a mirror node that retains it, all linked from the receipt. When a receipt links to a real HashScan record, that link is the verification.</p>
+          <h3>7. No warranties</h3>
+          <p>This site and its content are provided "as is", without warranties of any kind, to the fullest extent permitted by law. In particular:</p>
+          <ul>
+            <li>We do not warrant that the site will always be available, or free of errors.</li>
+            <li>We do not warrant that Enoch is suitable for a regulated use, a legal proceeding, or a compliance purpose, unless a separate written pilot agreement says so.</li>
+            <li>We do not warrant that any information on this site is complete, or that Enoch will work in a particular way for a particular use.</li>
+          </ul>
+          <h3>8. Liability</h3>
+          <p>To the fullest extent permitted by law, we are not liable for any indirect, incidental, or consequential loss arising from your use of this site, including loss of data, loss of business, or loss of profits.</p>
+          <p>If we are liable for any reason, our total liability is limited to the amount you paid us for use of this site, which is zero dollars, because use of this site is free. This limit does not apply to liability that cannot be limited by law, including liability for death or personal injury caused by negligence, or for fraud.</p>
+          <p>Nothing in this section limits your rights under consumer protection law that cannot be excluded. Liability for a pilot deployment, if any, is governed by the pilot agreement for that pilot, not by this section.</p>
+          <h3>9. Intellectual property</h3>
+          <p>The text, design, and code of this site are owned by The Good Code Company Inc., unless otherwise stated. Enoch is a product of The Good Code Company Inc. You may not reproduce, distribute, or create derivative works from the site content except as permitted in section 4, or with our written permission.</p>
+          <p>The Community Version of Enoch is described on this site as free and open source. That version is not released yet. Until it is released, with a repository and a license, no open source license applies to Enoch, and no code is available under an open source license.</p>
+          <h3>10. Links to other sites</h3>
+          <p>This site links to other websites, including goodcode.ca. We are not responsible for the content of other websites, and a link is not an endorsement of that site or its content.</p>
+          <h3>11. Privacy</h3>
+          <p>How we collect and use personal information is described in our Privacy Policy at <a href="/privacy/">https://enoch.goodcode.ca/privacy</a>. By using this site, you agree to the collection described there.</p>
+          <h3>12. Changes to this site and these Terms</h3>
+          <p>We may change this site, or these Terms, at any time. If we change these Terms, we will update the "Last updated" date at the top and publish the new version at https://enoch.goodcode.ca/terms. Your continued use of the site after a change means you accept the new Terms.</p>
+          <h3>13. Governing law and disputes</h3>
+          <p>These Terms are governed by the laws of Ontario and the laws of Canada applicable in Ontario. Any dispute arising from these Terms or your use of this site will be resolved in the courts of Ontario, Canada.</p>
+          <p>If you have a dispute, email <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a> first and describe the issue. We will try to resolve it by discussion before either side starts a formal proceeding.</p>
+          <h2>Part 2: Pilot Terms</h2>
+          <p>These pilot terms apply to any Enoch pilot. A pilot is governed by these terms plus a separate written pilot agreement for that pilot, signed by both sides, which states the pilot scope, the record type, the duration, the cost, and the parties. If the pilot agreement and these terms disagree, the pilot agreement governs for that pilot.</p>
+          <h3>P1. Pilot scope</h3>
+          <p>A pilot is limited to one record type, agreed in writing before the pilot starts. The pilot setup phase is 4 to 8 weeks. The pilot itself is 3 to 12 months. Scope and cost are agreed in writing first. No pilot starts without a signed pilot agreement.</p>
+          <h3>P2. What a pilot does, and does not, prove</h3>
+          <p>A pilot proves whether a record that was anchored has changed since anchoring, for the record type in scope. It does not prove truthfulness, completeness, or legal acceptance. It does not replace the pilot customer's systems of record. The pilot customer keeps its records, keys, and data at all times. No Enoch account or service is required to verify a record after anchoring, and verification does not depend on us staying in business.</p>
+          <h3>P3. Data handling</h3>
+          <p>Pilot data is the pilot customer's data. We process it only to run the pilot, only as instructed in the pilot agreement, and only for the pilot duration. Operational metadata, such as anchoring timestamps, topic numbers, and sequence numbers, is handled as described in the pilot agreement. We do not sell pilot data. We do not use pilot data to train models, and we do not share pilot data with third parties except as needed to run the pilot and as named in the pilot agreement, for example the Hedera network and the mirror node used for verification.</p>
+          <h3>P4. Security and breach notification</h3>
+          <p>We will take reasonable steps to protect pilot data, including using encrypted connections and limiting access to the pilot team. If we discover a breach of pilot data, we will notify the pilot customer in writing, without unreasonable delay, and in any case within 72 hours of discovering the breach, with what happened, what data was affected, and what we are doing about it. The pilot customer is responsible for notifying its own regulators and affected persons, unless the pilot agreement says otherwise.</p>
+          <p>Breach notification period: 72 hours.</p>
+          <h3>P5. Service levels</h3>
+          <p>SLA baseline:</p>
+          <ul>
+            <li>Pilot setup: 4 to 8 weeks from signed pilot agreement.</li>
+            <li>Anchoring availability: best efforts during the pilot, with no uptime guarantee until a production SLA is published.</li>
+            <li>Support: email support at enoch@goodcode.ca, response within 2 business days during the pilot.</li>
+            <li>No SLA credits apply during a pilot, because a pilot is not a production service.</li>
+          </ul>
+          <p>If these numbers are wrong, change them here, not on the site. The site currently states 4 to 8 weeks setup and 3 to 12 months pilot, which matches P1.</p>
+          <h3>P6. Pricing</h3>
+          <p>Pricing is not finalized and will be published before launch. Pilot pricing is agreed in writing in the pilot agreement, and is quote based. No pilot starts without a written price.</p>
+          <h3>P7. Exit</h3>
+          <p>When a pilot ends, for any reason:</p>
+          <ul>
+            <li>The pilot customer keeps its records, keys, and data. We return or delete pilot data as instructed in the pilot agreement, within 30 days of the pilot ending, unless a longer retention is required by law.</li>
+            <li>Anchored proofs remain verifiable on the public ledger after the pilot ends, because verification does not depend on us.</li>
+            <li>Either side may end a pilot on 30 days written notice, unless the pilot agreement states a different notice period.</li>
+            <li>On exit, we will provide an evidence export of the pilot anchoring records, in a format agreed in the pilot agreement.</li>
+          </ul>
+          <p>Exit period: 30 days for data return or deletion, 30 days notice to end.</p>
+          <h3>P8. Liability for a pilot</h3>
+          <p>Liability for a pilot is limited as stated in the pilot agreement for that pilot. If the pilot agreement states no limit, our total liability for that pilot is limited to the amount paid for that pilot. This section does not limit liability that cannot be limited by law.</p>
+          <h3>P9. Contact for pilots</h3>
+          <p>Pilot discussions go to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>, subject "Enoch pilot discussion".</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container footer-inner">
+        <span>© <span id="year">2026</span> Enoch, a <a href="/#definitions">Web 4.0 Contrivance</a> engineered by <a href="https://goodcode.ca" style="color:inherit">The Good Code Company</a>.</span>
+        <span class="mono">43.6532° N · 79.3832° W · TORONTO</span>
+        <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>
+      </div>
+      <div class="container footer-links">
+        <a href="/pricing/">Pricing</a>
+        <a href="/pilot/">Apply for a pilot</a>
+        <a href="/verify/">Verify</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/cookies/">Cookie Policy</a>
+        <button type="button" class="cookie-settings" id="cookie-settings">Cookie settings</button>
+      </div>
+    </footer>
+    <div class="consent-banner" id="consent-banner" hidden role="dialog" aria-label="Cookie consent">
+      <div class="container consent-inner">
+        <p>We use Google Analytics to understand how this site is used. Analytics loads only if you accept. Read our <a href="/cookies/">Cookie Policy</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+        <div class="consent-actions">
+          <button type="button" class="button primary" id="consent-accept">Accept analytics</button>
+          <button type="button" class="button secondary" id="consent-decline">Decline</button>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/enoch.js" defer></script>
+</body>
+</html>

@@ -16,9 +16,10 @@ built by The Good Code Company of Toronto.
 
 ## Status
 
-Enoch is in development and has not launched. It has no customers,
-certifications, security audits, or court acceptance yet. Pricing is not
-finalized.
+Enoch is in development and has not launched. Pilot discussions are
+underway with our own projects. No live pilot deployment is running yet.
+It has no certifications, security audits, or court acceptance yet.
+Pricing is not finalized.
 
 ## Contact
 

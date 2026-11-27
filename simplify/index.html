@@ -12,11 +12,14 @@
     <meta property="og:title" content="Enoch | Proof your records haven't been changed" />
     <meta property="og:description" content="Enoch gives regulated businesses proof that their records haven't been tampered with. Your data stays private; only digital fingerprints go public, so anyone can verify." />
     <meta property="og:url" content="https://enoch.goodcode.ca/simplify/" />
-    <meta property="og:image" content="https://enoch.goodcode.ca/og-image.png" />
+    <meta property="og:image" content="https://enoch.goodcode.ca/og-image.jpg" />
+    <meta property="og:image:alt" content="Enoch: tamper-evident records for regulated enterprises" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Enoch | Proof your records haven't been changed" />
     <meta name="twitter:description" content="Enoch gives regulated businesses proof that their records haven't been tampered with." />
-    <meta name="twitter:image" content="https://enoch.goodcode.ca/og-image.png" />
+    <meta name="twitter:image" content="https://enoch.goodcode.ca/og-image.jpg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -33,827 +36,195 @@
       },
       "offers": {
         "@type": "Offer",
-        "description": "Enterprise pilot and open-source community version"
+        "description": "Enterprise pilot, and a Community Version to be published as open source when its repository is public"
       }
     }
     </script>
-    <link rel="icon" href="data:," />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enoch.goodcode.ca/#organization",
+      "name": "The Good Code Company Inc.",
+      "url": "https://goodcode.ca/",
+      "email": "enoch@goodcode.ca",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Toronto",
+        "addressRegion": "Ontario",
+        "addressCountry": "CA"
+      },
+      "sameAs": [
+        "https://goodcode.ca/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://enoch.goodcode.ca/simplify/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What will Enoch cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pricing is not final and will be published before launch. The Community Version will be free and open source when it is published, so running it yourself will have no license fee. It is not released yet. Pilot terms, including any cost, are agreed with each firm in writing before the pilot starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will it work with the software I already use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is the plan, but no integrations exist yet. We build a connector for each system, and we will only list integrations here once they are built and working, not as promises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who sees my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only people you already allow. Your records stay in systems you control, and our people cannot access them. Only digital fingerprints go public, and those reveal nothing about your records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I lose a key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The signing keys stay with you, which means losing one is serious. Key recovery and replacement procedures are worked out with each firm in the pilot agreement, before anything starts. We set things up so no single person holds all the power: if someone leaves, their access is removed and replaced, and if a key is lost, the remaining key holders can still sign while we help you create a replacement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a court accept this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No court has weighed in on Enoch proof yet, and we claim no legal acceptance. Public timestamps are final within seconds, but their legal weight varies by place. Your own lawyer should review this for your situation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does proof last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fingerprints stay on the public ledger as long as the ledger exists and a mirror node retains the message. Anyone can check them, with or without us, while that record is retained."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Hedera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hedera is a public digital ledger network, run by a council of global organizations. Enoch uses it in two ways: your private record system runs on it inside your environment, and fingerprints are posted to its public ledger with a timestamp. You never need to buy, hold, or think about cryptocurrency: Hedera has its own currency called HBAR, which pays a tiny fee (a fraction of a cent) each time a fingerprint is recorded, and we cover all network fees during your pilot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a check fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You will see a clear NO MATCH with both fingerprints shown side by side. This means the file changed since it was recorded, even slightly. Often it is innocent, like re-saving a file or converting formats. Nothing is automatically reported to anyone outside your firm. Your team checks what changed using the history Enoch keeps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can anyone figure out what I recorded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The public fingerprint cannot be turned back into your document. But two things are visible: when you recorded something (the timestamp), and, if your document is very short and guessable like the word \"approved,\" someone who guesses correctly could confirm it. We recommend including enough detail in each record to make guessing impractical."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I record everything or just some things?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is your call, but be consistent. Enoch proves what you recorded. It cannot prove what you did not. If you only record some things, someone could later ask why. We suggest writing down a simple rule for what gets recorded and sticking to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a gap between when something happens and when it is protected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is a short window, usually minutes, between when Enoch captures an event and when its fingerprint reaches the public ledger. During that window, someone with deep access to your systems could theoretically change the record before it is sealed. We are upfront about this because it matters. Once anchored, the record is tamper-evident."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you go out of business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your records stay with you, and old fingerprints remain checkable on the public ledger without us."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I delete things?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can delete your local records under your own retention rules. The public fingerprint stays, but it reveals nothing about the record."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a record changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A correction becomes a new record that replaces the old one, sealed separately. The original stays visible, so the full history is preserved. If a record changes without a proper correction, the fingerprint will not match, which is exactly what the system is designed to catch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I verify a record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recompute the record's fingerprint with standard tools and compare it to the fingerprint on the public ledger. A match means the record is exactly the same as when it was sealed. No Enoch account or permission is needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What exactly goes on the public ledger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only a digital fingerprint made from the record, plus a timestamp. Your document contents, filenames, and personal data never go on the ledger."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who are you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Good Code Company, a founder-funded company based in Toronto. Enoch is in development. Pilot discussions are underway with our own projects, and no live pilot deployment is running yet. You can reach us at enoch@goodcode.ca."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>Enoch | Proof your records haven't been changed</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        /* Token system: one paper, one ink, one navy, one hairline.
-           A single green exists, and it means exactly one thing: verified. */
-        --paper: #f5f6f4;
-        --surface: #ffffff;
-        --surface-alt: #eceeeb;
-        --ink: #121a1e;
-        --muted: #52616a;
-        --faint: #85939b;
-        --hairline: #d8dcd8;
-        --hairline-strong: #aeb8b2;
-        --navy: #08111a;
-        --navy-2: #0c1a26;
-        --navy-3: #10222f;
-        --on-dark: #edf3f0;
-        --on-dark-muted: #9db1aa;
-        --on-dark-faint: #6d837c;
-        --line-dark: rgba(237, 243, 240, 0.14);
-        --line-dark-strong: rgba(237, 243, 240, 0.28);
-        --verify: #17714f;
-        --mismatch: #b42318;
-        --verify-on-dark: #3ecf9a;
-        --verify-dim: rgba(62, 207, 154, 0.12);
-        --max: 1180px; /* wide screens widen below, up to 1800px */
-        --font-display: "Space Grotesk", "IBM Plex Sans", sans-serif;
-        --font-body: "IBM Plex Sans", sans-serif;
-        --font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
-        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
-      }
-
-      /* Above 1280px viewport the layout may spread out, capped at 1800px. */
-      @media (min-width: 1281px) {
-        :root { --max: 1800px; }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #060c12;
-          --surface: #0a141d;
-          --surface-alt: #0d1a24;
-          --ink: #e9f1ee;
-          --muted: #9daca6;
-          --faint: #67786f;
-          --hairline: #1f2f38;
-          --hairline-strong: #3a4d55;
-          --navy: #04090f;
-          --navy-2: #08131c;
-          --navy-3: #0b1a26;
-          --verify: #3ecf9a;
-          --mismatch: #f97066;
-        }
-      }
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-      body {
-        margin: 0;
-        min-width: 320px;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--font-body);
-        font-size: 16px;
-        line-height: 1.55;
-        text-rendering: optimizeLegibility;
-        font-variant-numeric: tabular-nums;
-      }
-      a { color: inherit; }
-      button, a { -webkit-tap-highlight-color: transparent; }
-      svg { display: block; }
-      .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-      h1, h2, h3, p { margin-top: 0; }
-      :focus-visible { outline: 2px solid var(--verify); outline-offset: 4px; }
-      h1, h2, h3 { text-wrap: balance; }
-      p { text-wrap: pretty; }
-      .skip-link { position: absolute; top: -60px; left: 16px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; font-weight: 600; text-decoration: none; }
-      .skip-link:focus-visible { top: 12px; }
-
-      /* ---------- Nav: the instrument's header strip ---------- */
-      .site-nav {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: var(--navy);
-        border-bottom: 1px solid var(--line-dark);
-      }
-      .nav-inner {
-        min-height: 68px;
-        padding: 0 18px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 28px;
-      }
-      .wordmark {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 12px;
-        color: var(--on-dark);
-        text-decoration: none;
-      }
-      .wordmark .name {
-        font-family: var(--font-display);
-        font-size: 21px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-      }
-      .wordmark .tag {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--on-dark-muted);
-        letter-spacing: 0.02em;
-      }
-      .nav-links { display: flex; align-items: center; gap: 28px; }
-      .nav-links > a:not(.button) {
-        color: var(--on-dark-muted);
-        font-size: 13.5px;
-        font-weight: 500;
-        text-decoration: none;
-        padding: 12px 0;
-      }
-      .nav-links > a:not(.button):hover { color: var(--on-dark); }
-      .nav-status {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        color: var(--on-dark-faint);
-        letter-spacing: 0.04em;
-        white-space: nowrap;
-      }
-
-      .button {
-        min-height: 44px;
-        padding: 10px 18px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        border: 1px solid transparent;
-        border-radius: 3px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        cursor: pointer;
-        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-      }
-      .button.primary { background: var(--on-dark); color: var(--navy); }
-      .button.primary:hover { background: #ffffff; }
-      .button.secondary { color: var(--on-dark); border-color: var(--line-dark-strong); background: transparent; }
-      .button.secondary:hover { border-color: var(--on-dark-muted); background: rgba(237,243,240,0.05); }
-      .button.nav-cta { min-height: 38px; padding: 7px 14px; color: var(--on-dark); border-color: var(--line-dark-strong); }
-      .button.nav-cta:hover { border-color: var(--verify-on-dark); color: var(--verify-on-dark); }
-      .nav-toggle {
-        opacity: 0.7;
-        margin-right: -25px;
-        transition: opacity 160ms ease, border-color 160ms ease, color 160ms ease;
-      }
-      .nav-toggle:hover { opacity: 1; }
-
-      /* ---------- Hero ---------- */
-      .hero {
-        position: relative;
-        overflow: hidden;
-        background: var(--navy);
-        color: var(--on-dark);
-        padding: 88px 0 48px;
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          var(--grain),
-          linear-gradient(rgba(237,243,240,0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(237,243,240,0.045) 1px, transparent 1px);
-        background-size: 160px 160px, 56px 56px, 56px 56px;
-        mask-image: linear-gradient(to bottom, black, transparent 88%);
-      }
-      .hero-grid {
-        position: relative;
-        display: grid;
-        grid-template-columns: minmax(0, 1.02fr) minmax(430px, 0.98fr);
-        gap: 68px;
-        align-items: center;
-      }
-      .kicker {
-        margin: 0 0 22px;
-        color: var(--on-dark-muted);
-        font-family: var(--font-mono);
-        font-size: 12.5px;
-        font-weight: 500;
-        letter-spacing: 0.06em;
-      }
-      .kicker b { color: var(--verify-on-dark); font-weight: 500; }
-      h1 {
-        margin-bottom: 24px;
-        max-width: 720px;
-        font-family: var(--font-display);
-        font-size: clamp(42px, 5.6vw, 72px);
-        line-height: 0.95;
-        letter-spacing: -0.03em;
-        font-weight: 600;
-      }
-      .hero-copy > p.lede {
-        max-width: 34rem;
-        margin-bottom: 18px;
-        color: var(--on-dark-muted);
-        font-size: clamp(17px, 1.9vw, 20px);
-        line-height: 1.55;
-      }
-      .brand-story {
-        margin: 0 0 32px;
-        color: var(--on-dark-faint);
-        font-family: var(--font-mono);
-        font-size: 12.5px;
-        line-height: 1.55;
-      }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-      /* The receipt: the proof model, rendered as the decoration. */
-      .receipt-panel {
-        position: relative;
-        border: 1px solid var(--line-dark-strong);
-        background: var(--navy-2);
-        padding: 0;
-      }
-      .receipt-panel::before, .receipt-panel::after,
-      .receipt-corner::before, .receipt-corner::after {
-        content: "+";
-        position: absolute;
-        font-family: var(--font-mono);
-        font-size: 13px;
-        line-height: 1;
-        color: var(--on-dark-faint);
-      }
-      .receipt-panel::before { top: 5px; left: 7px; }
-      .receipt-panel::after { top: 5px; right: 7px; }
-      .receipt-corner::before { bottom: 5px; left: 7px; }
-      .receipt-corner::after { bottom: 5px; right: 7px; }
-      .receipt-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-        padding: 16px 22px;
-        border-bottom: 1px solid var(--line-dark);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: var(--on-dark-muted);
-      }
-      .verified {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        color: var(--verify-on-dark);
-        letter-spacing: 0.08em;
-        white-space: nowrap;
-      }
-      .verified::before {
-        content: "";
-        width: 7px; height: 7px;
-        background: currentColor;
-        box-shadow: 0 0 0 4px var(--verify-dim);
-      }
-      .receipt-body { padding: 22px; }
-      .receipt-label {
-        margin: 0 0 8px;
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        letter-spacing: 0.08em;
-        color: var(--on-dark-faint);
-      }
-      .hash {
-        margin: 0 0 20px;
-        font-family: var(--font-mono);
-        font-size: clamp(14px, 1.55vw, 16.5px);
-        line-height: 1.9;
-        color: var(--on-dark);
-        overflow-wrap: anywhere;
-      }
-      .hash .grp { white-space: nowrap; }
-      .hash .sep { color: var(--on-dark-faint); }
-      .receipt-fields { border-top: 1px solid var(--line-dark); }
-      .receipt-row {
-        display: grid;
-        grid-template-columns: 148px 1fr;
-        gap: 14px;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--line-dark);
-        font-family: var(--font-mono);
-        font-size: 12px;
-      }
-      .receipt-row:last-child { border-bottom: 0; }
-      .receipt-row dt { color: var(--on-dark-faint); margin: 0; }
-      .receipt-row dd { margin: 0; color: #cfdcd6; text-align: right; overflow-wrap: anywhere; }
-      .receipt-row dd.match { color: var(--verify-on-dark); }
-      .receipt-flow {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 10px;
-        margin-top: 18px;
-        padding-top: 18px;
-        border-top: 1px solid var(--line-dark);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--on-dark-muted);
-      }
-      .receipt-flow .node { border: 1px solid var(--line-dark-strong); padding: 5px 9px; color: var(--on-dark); }
-      .receipt-flow .arrow { color: var(--on-dark-faint); }
-      .receipt-flow .node.ok { border-color: var(--verify-on-dark); color: var(--verify-on-dark); }
-
-      .trust-strip {
-        position: relative;
-        margin-top: 64px;
-        border-top: 1px solid var(--line-dark);
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .trust-strip span {
-        padding: 20px 22px 22px 0;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        letter-spacing: 0.03em;
-        color: var(--on-dark-muted);
-        display: flex;
-        gap: 12px;
-        align-items: baseline;
-      }
-      .trust-strip span + span { border-left: 1px solid var(--line-dark); padding-left: 22px; }
-      .trust-strip i { font-style: normal; color: var(--verify-on-dark); }
-
-      /* ---------- Sections ---------- */
-      .section { padding: 104px 0; }
-      .section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; opacity: 0.5; }
-      .section-index {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--verify);
-        white-space: nowrap;
-      }
-      .section-sep {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--faint);
-      }
-      .section-label {
-        margin: 0;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .on-dark .section-label { color: var(--on-dark-muted); }
-      .on-dark .section-index { color: var(--verify-on-dark); }
-      .section h2 {
-        margin-bottom: 20px;
-        max-width: 780px;
-        font-family: var(--font-display);
-        font-size: clamp(32px, 3.8vw, 48px);
-        line-height: 1.12;
-        letter-spacing: -0.018em;
-        font-weight: 600;
-      }
-      .section-intro { max-width: 680px; color: var(--muted); font-size: 17.5px; }
-      .on-dark { background: var(--navy); background-image: var(--grain); color: var(--on-dark); }
-      .on-dark .section-intro { color: var(--on-dark-muted); }
-
-      /* Problem */
-      .problem-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 90px; align-items: start; }
-      .problem-copy { position: sticky; top: 116px; }
-      .fig-note {
-        margin-top: 28px;
-        font-family: var(--font-mono);
-        font-size: 11.5px;
-        color: var(--faint);
-        line-height: 1.7;
-      }
-      .problem-list { border-top: 1px solid var(--hairline-strong); }
-      .problem-item {
-        display: grid;
-        grid-template-columns: 46px 1fr;
-        gap: 18px;
-        padding: 26px 0;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .problem-item .index { color: var(--verify); font-family: var(--font-mono); font-size: 13px; padding-top: 3px; }
-      .problem-item h3 { margin-bottom: 7px; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
-      .problem-item p { margin-bottom: 0; color: var(--muted); }
-
-      /* How it works: the ledger line */
-      .ledger { margin-top: 56px; position: relative; }
-      .ledger::before {
-        content: "";
-        position: absolute;
-        left: 5px;
-        top: 10px;
-        bottom: 10px;
-        width: 1px;
-        background: var(--line-dark-strong);
-      }
-      .block { position: relative; padding: 0 0 44px 44px; }
-      .block:last-child { padding-bottom: 6px; }
-      .block::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 8px;
-        width: 11px;
-        height: 11px;
-        background: var(--navy);
-        border: 1px solid var(--on-dark-muted);
-      }
-      .block.sealed::before { background: var(--verify-on-dark); border-color: var(--verify-on-dark); }
-      .block-head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px 20px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid var(--line-dark);
-        font-family: var(--font-mono);
-        font-size: 11.5px;
-        letter-spacing: 0.06em;
-      }
-      .block-head .seq { color: var(--verify-on-dark); }
-      .block-head .meta { color: var(--on-dark-faint); text-align: right; }
-      .block h3 {
-        margin: 20px 0 10px;
-        font-family: var(--font-display);
-        font-size: 27px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-      .block p { max-width: 780px; margin-bottom: 0; color: var(--on-dark-muted); }
-      .block-receipt {
-        margin-top: 16px;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--on-dark-faint);
-        overflow-wrap: anywhere;
-      }
-      .block-receipt b { color: var(--verify-on-dark); font-weight: 500; }
-      .architecture-note {
-        margin-top: 54px;
-        padding-top: 22px;
-        border-top: 1px solid var(--line-dark-strong);
-        display: grid;
-        grid-template-columns: 200px 1fr;
-        gap: 28px;
-      }
-      .architecture-note strong { color: var(--verify-on-dark); font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; }
-      .architecture-note p { max-width: 780px; margin: 0; color: #d5e0da; }
-
-      /* Proof model: spec sheet rows */
-      .spec { margin-top: 46px; border-top: 1px solid var(--hairline-strong); }
-      .spec-row {
-        display: grid;
-        grid-template-columns: 210px 1fr;
-        gap: 30px;
-        padding: 26px 0;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .spec-row .spec-key {
-        font-family: var(--font-mono);
-        font-size: 11.5px;
-        letter-spacing: 0.07em;
-        color: var(--faint);
-        padding-top: 5px;
-      }
-      .spec-row h3 { margin-bottom: 7px; font-size: 19px; font-weight: 600; }
-      .spec-row p { max-width: 720px; margin-bottom: 0; color: var(--muted); }
-      .spec-row code { font-family: var(--font-mono); font-size: 0.88em; color: var(--verify); }
-
-      /* Verifier demo */
-      .verifier {
-        margin-top: 52px;
-        border: 1px solid var(--hairline-strong);
-        background: var(--surface);
-      }
-      .verifier-head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 20px;
-        border-bottom: 1px solid var(--hairline);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-      }
-      .verifier-body { padding: 20px; display: grid; gap: 16px; }
-      .verifier label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--faint); display: block; margin-bottom: 7px; }
-      .verifier textarea {
-        width: 100%;
-        min-height: 64px;
-        resize: vertical;
-        padding: 12px 14px;
-        border: 1px solid var(--hairline-strong);
-        border-radius: 3px;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--font-mono);
-        font-size: 13px;
-        line-height: 1.6;
-      }
-      .verifier .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-      .verify-btn {
-        min-height: 42px;
-        padding: 9px 18px;
-        border: 1px solid var(--ink);
-        border-radius: 3px;
-        background: var(--ink);
-        color: var(--paper);
-        font-family: var(--font-mono);
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        cursor: pointer;
-      }
-      .verify-btn:hover { opacity: 0.88; }
-      .verify-status { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
-      .verify-status.ok { color: var(--verify); font-weight: 600; }
-      .verify-status.bad { color: var(--mismatch); font-weight: 600; }
-      .verify-out {
-        font-family: var(--font-mono);
-        font-size: 13.5px;
-        line-height: 1.9;
-        overflow-wrap: anywhere;
-        color: var(--ink);
-      }
-      .verify-out .sep { color: var(--faint); }
-      .verifier-note { margin: 0; font-size: 13px; color: var(--muted); }
-
-      /* Capabilities */
-      .features-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
-      .features-head h2 { margin-bottom: 0; }
-      .features-head p { max-width: 420px; margin: 0 0 6px; color: var(--muted); }
-      .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--hairline-strong); }
-      .feature {
-        min-height: 200px;
-        padding: 32px 32px 32px 0;
-        border-bottom: 1px solid var(--hairline);
-        display: grid;
-        grid-template-columns: 44px 1fr;
-        gap: 18px;
-      }
-      .feature:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--hairline); }
-      .feature .f-index { font-family: var(--font-mono); font-size: 12px; color: var(--faint); padding-top: 4px; }
-      .feature h3 { margin-bottom: 8px; font-size: 19.5px; font-weight: 600; }
-      .feature p { margin-bottom: 0; color: var(--muted); }
-
-      /* Editions */
-      .editions-grid { margin-top: 46px; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--hairline-strong); }
-      .edition { padding: 30px 34px 30px 0; border-bottom: 1px solid var(--hairline); }
-      .edition + .edition { padding-left: 34px; border-left: 1px solid var(--hairline); }
-      .edition .e-key { display: block; margin-bottom: 12px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em; color: var(--faint); }
-      .edition h3 { margin-bottom: 9px; font-family: var(--font-display); font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
-      .edition p { margin-bottom: 0; color: var(--muted); }
-      .edition ul { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
-      .edition li { padding: 10px 0; border-bottom: 1px solid var(--hairline); font-size: 14.5px; color: var(--muted); }
-      .edition li:last-child { border-bottom: 0; padding-bottom: 2px; }
-
-      /* Industries */
-      .industry-band { background: var(--surface-alt); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 96px 0; }
-      .industry-layout { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 88px; align-items: start; }
-      .sector-groups { border-top: 1px solid var(--hairline-strong); }
-      .sector-group {
-        display: grid;
-        grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.28fr);
-        gap: 28px;
-        padding: 24px 0;
-        border-bottom: 1px solid var(--hairline);
-      }
-      .sector-group h3 { margin: 0; font-size: 17px; line-height: 1.35; font-weight: 600; }
-      .sector-group p { margin: 0; color: var(--muted); }
-      .sector-group strong { color: var(--ink); font-weight: 600; }
-      .compliance { margin-top: 30px; padding: 18px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); color: var(--muted); font-size: 13px; }
-      .compliance strong { color: var(--ink); font-weight: 600; }
-
-      /* Limitations */
-      .limits-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-dark-strong); }
-      .limit { padding: 28px 32px 28px 0; border-bottom: 1px solid var(--line-dark); }
-      .limit:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line-dark); }
-      .limit .l-key { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em; color: var(--on-dark-faint); display: block; margin-bottom: 10px; }
-      .limit h3 { margin-bottom: 8px; font-size: 19px; font-weight: 600; font-family: var(--font-display); letter-spacing: 0; }
-      .limit p { margin-bottom: 0; color: var(--on-dark-muted); }
-      .comparison { margin-top: 54px; }
-      .comparison h3 { margin-bottom: 20px; font-family: var(--font-display); font-size: 25px; font-weight: 600; }
-      .comparison-list { border-top: 1px solid var(--line-dark-strong); }
-      .comparison-row { display: grid; grid-template-columns: minmax(180px, 0.34fr) 1fr; gap: 28px; padding: 19px 0; border-bottom: 1px solid var(--line-dark); }
-      .comparison-row strong { color: var(--verify-on-dark); font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.05em; padding-top: 3px; }
-      .comparison-row p { margin: 0; color: #d5e0da; }
-
-      /* Status */
-      .status-band { background: var(--surface-alt); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
-      .status-grid { margin-top: 42px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hairline-strong); }
-      .status-item { padding: 26px 26px 26px 0; border-bottom: 1px solid var(--hairline); }
-      .status-item + .status-item { padding-left: 26px; border-left: 1px solid var(--hairline); }
-      .status-item h3 { margin-bottom: 8px; font-size: 18px; font-weight: 600; }
-      .status-item p { margin: 0; color: var(--muted); }
-
-      /* FAQ */
-      .faq-layout { display: grid; grid-template-columns: minmax(250px, 0.4fr) minmax(0, 1fr); gap: 82px; align-items: start; }
-      .faq-intro { position: sticky; top: 116px; }
-      .faq-group { margin-bottom: 46px; }
-      .faq-group > h3 {
-        margin-bottom: 12px;
-        color: var(--muted);
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-      }
-      .faq-group > h3 .n { color: var(--verify); margin-right: 10px; }
-      details { border-top: 1px solid var(--hairline); }
-      details:last-child { border-bottom: 1px solid var(--hairline); }
-      summary {
-        position: relative;
-        cursor: pointer;
-        list-style: none;
-        padding: 20px 44px 20px 0;
-        font-size: 16.5px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      summary::-webkit-details-marker { display: none; }
-      summary::after {
-        content: "+";
-        position: absolute;
-        right: 4px; top: 16px;
-        color: var(--verify);
-        font-family: var(--font-mono);
-        font-size: 21px;
-        font-weight: 400;
-      }
-      details[open] summary::after { content: "−"; }
-      details p { max-width: 740px; margin: -2px 44px 22px 0; color: var(--muted); }
-
-      /* Closing + footer */
-      .closing { padding: 92px 0; background: var(--navy); background-image: var(--grain); color: var(--on-dark); }
-      .closing-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; }
-      .closing h2 { margin-bottom: 14px; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 44px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
-      .closing p { max-width: 640px; margin-bottom: 0; color: var(--on-dark-muted); font-size: 17.5px; }
-      .closing .button { min-width: 180px; }
-      footer { background: var(--navy); background-image: var(--grain); color: var(--on-dark-muted); border-top: 1px solid var(--line-dark); }
-      .footer-inner { min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 13px; }
-      .footer-inner .mono { font-size: 11.5px; color: var(--on-dark-faint); }
-      footer a { display: inline-block; padding: 8px 0; }
-      .footer-inner a { text-decoration: none; color: var(--on-dark-muted); }
-      .footer-inner a:hover { color: var(--on-dark); }
-
-      @media (max-width: 980px) {
-        .hero-grid { grid-template-columns: 1fr; gap: 52px; }
-        .receipt-panel { max-width: 640px; }
-        .problem-grid, .industry-layout, .faq-layout { grid-template-columns: 1fr; gap: 46px; }
-        .problem-copy, .faq-intro { position: static; }
-        .architecture-note { grid-template-columns: 1fr; gap: 10px; }
-        .closing-inner { grid-template-columns: 1fr; align-items: start; }
-        .status-grid { grid-template-columns: 1fr; }
-        .status-item, .status-item + .status-item { padding: 24px 0; border-left: 0; }
-        .spec-row { grid-template-columns: 1fr; gap: 8px; }
-      }
-
-      @media (max-width: 720px) {
-        .container { width: min(100% - 32px, var(--max)); }
-        .nav-inner { min-height: 62px; padding: 0 14px; }
-        .nav-links > a:not(.button), .nav-status, .wordmark .tag { display: none; }
-        .hero { padding-top: 62px; }
-        h1 { font-size: clamp(38px, 11.5vw, 54px); line-height: 0.95; letter-spacing: -0.03em; }
-        .hero-actions .button { flex: 1 1 150px; }
-        .receipt-body { padding: 18px; }
-        .receipt-head { padding: 14px 18px; }
-        .receipt-row { grid-template-columns: 1fr; gap: 1px; }
-        .receipt-row dd { text-align: left; }
-        .trust-strip { grid-template-columns: 1fr; margin-top: 48px; }
-        .trust-strip span { padding: 15px 0; }
-        .trust-strip span + span { border-left: 0; border-top: 1px solid var(--line-dark); padding-left: 0; }
-        .section { padding: 76px 0; }
-        .block { padding-left: 30px; }
-        .block-head .meta { text-align: left; }
-        .features-head { display: block; margin-bottom: 36px; }
-        .features-head h2 { margin-bottom: 16px; }
-        .feature-grid, .limits-grid, .editions-grid { grid-template-columns: 1fr; }
-        .feature, .feature:nth-child(even), .limit, .limit:nth-child(even) { min-height: 0; padding: 26px 0; border-left: 0; }
-        .edition, .edition + .edition { padding: 26px 0; border-left: 0; }
-        .comparison-row { grid-template-columns: 1fr; gap: 7px; }
-        .industry-band { padding: 72px 0; }
-        .sector-group { grid-template-columns: 1fr; gap: 8px; }
-        .closing { padding: 72px 0; }
-        .closing .button { width: 100%; }
-        .footer-inner { min-height: 108px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 7px; }
-      }
-
-      .simple-diagram { margin: 40px 0 8px; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); padding: 28px 24px 12px; }
-      .simple-diagram svg { width: 100%; height: auto; display: block; }
-
-      /* ---------- Design polish (branch design-polish) ---------- */
-      .accent-serif {
-        font-family: Georgia, "Times New Roman", serif;
-        font-style: italic;
-        font-weight: 400;
-        opacity: 0.75;
-      }
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(24px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .anim { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards; }
-      /* Round 3: hero is visible by default; animate transform only so cold first paint is never blank. */
-      @keyframes hero-in {
-        from { transform: translateY(16px); }
-        to { transform: translateY(0); }
-      }
-      .site-nav.anim { animation: hero-in 0.4s ease-out 0s; }
-      .hero .kicker.anim { animation: hero-in 0.4s ease-out 0s; }
-      .hero h1.anim { animation: hero-in 0.4s ease-out 0s; }
-      .hero .lede.anim, .hero .brand-story.anim { animation: hero-in 0.4s ease-out 0.15s; }
-      .hero .hero-actions.anim { animation: hero-in 0.4s ease-out 0.3s; }
-      /* Round 2: hamburger menu below 1024px. */
-      .nav-burger { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 6px; width: 44px; height: 44px; padding: 0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; cursor: pointer; }
-      .nav-burger span { display: block; width: 20px; height: 2px; background: var(--on-dark); transition: transform 0.3s ease; }
-      body.nav-open .nav-burger span:first-child { transform: translateY(4px) rotate(45deg); }
-      body.nav-open .nav-burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
-      .nav-menu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 96px 32px 48px; background: #0a141d; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
-      body.nav-open .nav-menu { opacity: 1; visibility: visible; }
-      .nav-menu > * { opacity: 0; transform: translateY(12px); transition: opacity 0.35s ease, transform 0.35s ease; }
-      body.nav-open .nav-menu > * { opacity: 1; transform: none; }
-      body.nav-open .nav-menu > *:nth-child(1) { transition-delay: 0.05s; }
-      body.nav-open .nav-menu > *:nth-child(2) { transition-delay: 0.1s; }
-      body.nav-open .nav-menu > *:nth-child(3) { transition-delay: 0.15s; }
-      body.nav-open .nav-menu > *:nth-child(4) { transition-delay: 0.2s; }
-      body.nav-open .nav-menu > *:nth-child(5) { transition-delay: 0.25s; }
-      body.nav-open .nav-menu > *:nth-child(6) { transition-delay: 0.3s; }
-      body.nav-open .nav-menu > *:nth-child(7) { transition-delay: 0.35s; }
-      .nav-menu > a:not(.button) { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: -0.01em; color: var(--on-dark); text-decoration: none; padding: 10px 0; }
-      .nav-menu > a.button { margin-top: 14px; }
-      body.nav-open { overflow: hidden; }
-      body.nav-open .site-nav { z-index: 50; }
-      @media (max-width: 1024px) {
-        .nav-links { display: none; }
-        .nav-burger { display: inline-flex; }
-      }
-      .word-reveal .w { opacity: 0.45; transition: opacity 0.2s linear; }
-      .sheet {
-        position: relative;
-        z-index: 1;
-        background: var(--paper);
-        border-radius: 48px 48px 0 0;
-        margin-top: -48px;
-      }
-      .status-band.sheet { background: var(--surface-alt); }
-      .pilot-stack { margin-top: 32px; display: grid; gap: 16px; }
-      .pilot-card {
-        position: sticky;
-        border: 1px solid var(--hairline-strong);
-        background: var(--surface);
-        border-radius: 12px;
-        padding: 12px 24px;
-      }
-      .pilot-card .p-phase {
-        display: block;
-        line-height: 1.2;
-        margin-bottom: 6px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--faint);
-      }
-      .pilot-card h3 { margin-bottom: 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
-      .pilot-card p { margin-bottom: 0; color: var(--muted); }
-      /* Round 3: anchor targets clear the sticky nav bar; closing number reads at full contrast; FAQ-to-closing gap matches section rhythm. */
-      section[id], h2[id] { scroll-margin-top: 96px; }
-      .closing .section-head { opacity: 0.9; }
-      .closing .section-index { color: var(--on-dark); }
-      #faq { padding-bottom: 56px; }
-      .closing { padding-top: 56px; }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { transition-duration: 0.01ms !important; }
-        .anim { animation: none !important; }
-        .word-reveal .w { opacity: 1 !important; }
-        .pilot-card { transform: none !important; }
-        .nav-menu, .nav-menu > *, .nav-burger span { transition: none !important; }
-      }
-    </style>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YP65H4WYTM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-YP65H4WYTM');
-  </script>
+    <link rel="stylesheet" href="/assets/enoch.css" />
+  <style>
+    .block p { max-width: 780px; }
+    .architecture-note p { max-width: 780px; }
+  </style>
+  <!-- Google Analytics loads only after consent, see /assets/consent.js (audit fix B4) -->
+  <script src="/assets/consent.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
     <nav class="site-nav anim" style="--d:0s" aria-label="Primary navigation">
       <div class="container nav-inner">
-        <a class="wordmark" href="#top" aria-label="Enoch, back to page start">
+        <a class="wordmark" href="/" aria-label="Enoch, home">
           <span class="name">ENOCH</span>
           <span class="tag">private data · <em class="accent-serif">public proof</em></span>
         </a>
@@ -864,6 +235,8 @@
           <a href="#pilot">Pilot</a>
           <a href="#limitations">Limitations</a>
           <a href="#faq">Questions</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/pilot/">Apply</a>
           <a class="button nav-cta nav-toggle" href="/">Technical</a>
           <a class="button nav-cta" href="mailto:enoch@goodcode.ca?subject=Enoch%20inquiry">Contact</a>
         </div>
@@ -871,27 +244,19 @@
       </div>
     </nav>
 
-    <div class="nav-menu" id="nav-menu">
-      <a href="#what-it-does">What it does</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#pilot">Pilot</a>
-      <a href="#limitations">Limitations</a>
-      <a href="#faq">Questions</a>
-      <a class="button nav-cta" href="/">Technical</a>
-      <a class="button nav-cta" href="mailto:enoch@goodcode.ca?subject=Enoch%20inquiry">Contact</a>
-    </div>
+    <div class="nav-menu" id="nav-menu" aria-label="Menu"></div>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="kicker anim" style="--d:0s">TRUST AS A SERVICE (TaaS) <b>/</b> IN DEVELOPMENT</p>
+              <p class="kicker anim" style="--d:0s"><a href="#definitions" style="color:inherit">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
               <h1 id="hero-title" class="anim" style="--d:0s">Proof your records haven't been changed</h1>
               <p class="lede anim" style="--d:0.1s">Enoch is Trust as a Service: proof your records are untouched. It runs inside your own environment as your private record system, connected to Hedera, a public digital ledger. Your actual records stay in your systems; only a digital fingerprint of each one is recorded publicly. If anyone changes a record later, the fingerprint won't match, and anyone can check that without asking us.</p>
               <p class="brand-story anim" style="--d:0.15s">Named for Enoch, the ancient scribe and keeper of records.</p>
               <div class="hero-actions anim" style="--d:0.15s">
-                <a class="button primary" href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">Discuss a pilot
+                <a class="button primary" href="/pilot/">Apply for a pilot
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
                 <a class="button secondary" href="#how-it-works">How it works</a>
@@ -901,17 +266,18 @@
             <div class="receipt-panel">
               <span class="receipt-corner" aria-hidden="true"></span>
               <div class="receipt-head">
-                <span>VERIFICATION RECEIPT · EXAMPLE</span>
-                <span class="verified">MATCHED</span>
+                <span>VERIFICATION RECEIPT · ILLUSTRATIVE EXAMPLE</span>
+                <span class="verified">NOT A LIVE VERIFICATION</span>
               </div>
               <div class="receipt-body">
+                <p class="receipt-notice">ILLUSTRATIVE EXAMPLE ONLY. The SHA-256 digest below is real. No live Hedera anchor exists yet, so there is no topic or sequence to check. See <a href="/verify/">how verification will work</a>.</p>
                 <p class="receipt-label">DIGITAL FINGERPRINT OF RECORD</p>
                 <p class="hash" aria-label="Example SHA-256 digest: 01ae732d 5bf4476f 8159d2a0 2e23c58a 6f33044d 0dae2d0b d8a605c0 57187284"><span class="grp">01ae732d</span><span class="sep"> </span><span class="grp">5bf4476f</span><span class="sep"> </span><span class="grp">8159d2a0</span><span class="sep"> </span><span class="grp">2e23c58a</span><span class="sep"> </span><span class="grp">6f33044d</span><span class="sep"> </span><span class="grp">0dae2d0b</span><span class="sep"> </span><span class="grp">d8a605c0</span><span class="sep"> </span><span class="grp">57187284</span></p>
                 <dl class="receipt-fields">
                   <div class="receipt-row"><dt>network</dt><dd>Hedera public ledger</dd></div>
                   <div class="receipt-row"><dt>public timestamp</dt><dd>2026-10-15T21:42:18.204Z</dd></div>
                   <div class="receipt-row"><dt>signed by</dt><dd>your key</dd></div>
-                  <div class="receipt-row"><dt>status</dt><dd class="match">exact match</dd></div>
+                  <div class="receipt-row"><dt>status</dt><dd class="match">hash match (example only)</dd></div>
                 </dl>
                 <div class="receipt-flow" aria-hidden="true">
                   <span class="node">YOUR RECORD</span>
@@ -922,7 +288,7 @@
                   <span class="arrow">→</span>
                   <span class="node">PUBLIC LEDGER</span>
                   <span class="arrow">→</span>
-                  <span class="node ok">VERIFIED ✓</span>
+                  <span class="node ok">EXAMPLE ONLY</span>
                 </div>
               </div>
             </div>
@@ -968,6 +334,7 @@
           <h2 id="how-title">Three steps, no trust required</h2>
           <p class="section-intro">Enoch works alongside the systems you already use. It does not replace them.</p>
 
+          <div class="diagram-scroll" id="simple-diagram-scroll" style="border: 1px solid var(--hairline); border-radius: 8px; padding: 20px; background: var(--surface); margin-top: 24px;">
           <div class="simple-diagram" role="img" aria-label="How Enoch works: your systems send records to Enoch, Enoch posts fingerprints as public proof, anyone verifies">
             <svg viewBox="0 0 1200 250" aria-hidden="true">
               <defs>
@@ -998,6 +365,8 @@
               </g>
             </svg>
           </div>
+          </div>
+          <div class="diagram-tools"><button type="button" class="diagram-zoom" aria-controls="simple-diagram-scroll" aria-expanded="false">Zoom in</button><p class="diagram-note">Scroll sideways to read the diagram on a phone. Zoom in to enlarge it.</p></div>
 
           <div class="ledger">
             <article class="block">
@@ -1141,17 +510,16 @@
             <div class="section-head"><span class="section-index">05</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">Questions and direct answers</p></div>
             <h2 id="faq-title">Questions, answered plainly</h2>
             <p class="section-intro">Straight answers, no jargon. If your question is not here, write to us.</p>
+            <p class="compliance"><strong>Privacy framework:</strong> PIPEDA and Quebec Law 25, with GDPR rights where they apply. Privacy contact: <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>. See the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. Independent security audit: to be scheduled. Privacy impact assessment: to be scheduled. Insurance decision: to be scheduled.</p>
           </div>
           <div>
-            <details><summary>What will Enoch cost?</summary><p>Pricing is not final and will be published before launch. The Community Version will be free and open source, so running it yourself will have no license fee. Pilot terms, including any cost, are agreed with each firm in writing before the pilot starts.</p></details>
+            <details><summary>What will Enoch cost?</summary><p>Pricing is not final and will be published before launch. The Community Version will be free and open source when it is published, so running it yourself will have no license fee. It is not released yet. Pilot terms, including any cost, are agreed with each firm in writing before the pilot starts.</p></details>
             <details><summary>Will it work with the software I already use?</summary><p>That is the plan, but no integrations exist yet. We build a connector for each system, and we will only list integrations here once they are built and working, not as promises.</p></details>
             <details><summary>Who sees my data?</summary><p>Only people you already allow. Your records stay in systems you control, and our people cannot access them. Only digital fingerprints go public, and those reveal nothing about your records.</p></details>
-            <details><summary>What if I lose a key?</summary><p>The signing keys stay with you, which means losing one is serious. Key recovery and replacement procedures are worked out with each firm in the pilot agreement, before anything starts.</p></details>
+            <details><summary>What if I lose a key?</summary><p>The signing keys stay with you, which means losing one is serious. Key recovery and replacement procedures are worked out with each firm in the pilot agreement, before anything starts. We set things up so no single person holds all the power: if someone leaves, their access is removed and replaced, and if a key is lost, the remaining key holders can still sign while we help you create a replacement.</p></details>
             <details><summary>Will a court accept this?</summary><p>No court has weighed in on Enoch proof yet, and we claim no legal acceptance. Public timestamps are final within seconds, but their legal weight varies by place. Your own lawyer should review this for your situation.</p></details>
-            <details><summary>How long does proof last?</summary><p>Fingerprints stay on the public ledger permanently. As long as the ledger exists, anyone can check them, with or without us.</p></details>
-            <details><summary>What is Hedera?</summary><p>Hedera is a public digital ledger network, run by a council of global organizations. Enoch uses it in two ways: your private record system runs on it inside your environment, and fingerprints are posted to its public ledger with a timestamp.</p></details>
-            <details><summary>Do I need cryptocurrency? What is Hedera?</summary><p>Hedera is a public blockchain network, a shared digital ledger that no single company controls. It has its own cryptocurrency called HBAR, which pays a tiny fee (a fraction of a cent) each time we record a fingerprint.</p><p><strong>You never need to buy, hold, or think about cryptocurrency.</strong> We cover all network fees during your pilot. If you continue afterward, your agreement will spell out who pays. There is no wallet to set up and nothing to manage.</p><p>We use a public network because the proof needs to live somewhere independent. If we kept it in our own database, you would have to trust us. On a public ledger, anyone can check the proof without trusting anyone.</p></details>
-            <details><summary>What if someone leaves or we lose a key?</summary><p>We set things up so no single person holds all the power. If someone leaves, their access is removed and replaced. If a key is lost, the remaining key holders can still sign, and we help you create a replacement. Your old proofs keep working.</p></details>
+            <details><summary>How long does proof last?</summary><p>Fingerprints stay on the public ledger as long as the ledger exists and a mirror node retains the message. Anyone can check them, with or without us, while that record is retained.</p></details>
+            <details><summary>What is Hedera?</summary><p>Hedera is a public digital ledger network, run by a council of global organizations. Enoch uses it in two ways: your private record system runs on it inside your environment, and fingerprints are posted to its public ledger with a timestamp. You never need to buy, hold, or think about cryptocurrency: Hedera has its own currency called HBAR, which pays a tiny fee (a fraction of a cent) each time a fingerprint is recorded, and we cover all network fees during your pilot.</p></details>
             <details><summary>What happens if a check fails?</summary><p>You will see a clear NO MATCH with both fingerprints shown side by side. This means the file changed since it was recorded, even slightly. Often it is innocent, like re-saving a file or converting formats. Nothing is automatically reported to anyone outside your firm. Your team checks what changed using the history Enoch keeps.</p></details>
             <details><summary>Can anyone figure out what I recorded?</summary><p>No. The public fingerprint cannot be turned back into your document. But two things are visible: when you recorded something (the timestamp), and, if your document is very short and guessable like the word "approved," someone who guesses correctly could confirm it. We recommend including enough detail in each record to make guessing impractical.</p></details>
             <details><summary>Should I record everything or just some things?</summary><p>That is your call, but be consistent. Enoch proves what you recorded. It cannot prove what you did not. If you only record some things, someone could later ask why. We suggest writing down a simple rule for what gets recorded and sticking to it.</p></details>
@@ -1161,41 +529,53 @@
             <details><summary>What if a record changes?</summary><p>A correction becomes a new record that replaces the old one, sealed separately. The original stays visible, so the full history is preserved. If a record changes without a proper correction, the fingerprint will not match, which is exactly what the system is designed to catch.</p></details>
             <details><summary>How do I verify a record?</summary><p>Recompute the record's fingerprint with standard tools and compare it to the fingerprint on the public ledger. A match means the record is exactly the same as when it was sealed. No Enoch account or permission is needed.</p></details>
             <details><summary>What exactly goes on the public ledger?</summary><p>Only a digital fingerprint made from the record, plus a timestamp. Your document contents, filenames, and personal data never go on the ledger.</p></details>
-            <details><summary>Who are you?</summary><p>The Good Code Company, a founder-funded company based in Toronto. Enoch is in development and has no customers yet. You can reach us at enoch@goodcode.ca.</p></details>
+            <details><summary>Who are you?</summary><p>The Good Code Company, a founder-funded company based in Toronto. Enoch is in development. Pilot discussions are underway with our own projects, and no live pilot deployment is running yet. You can reach us at enoch@goodcode.ca.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- FOUNDER SECTION (commented out pending updates)
-<section class="section" id="founder" aria-labelledby="founder-title">
+      <section class="section" id="definitions" aria-labelledby="definitions-title">
         <div class="container">
-          <div class="section-head"><span class="section-index">SEC. 06</span><p class="section-label">Who you are talking to</p></div>
-          <h2 id="founder-title">Hi, I am Andrew</h2>
-          <p class="section-intro">I am building Enoch at The Good Code Company in Toronto. I started this because small firms deserve the same record protection that big companies pay millions for. When you email enoch@goodcode.ca, I am the one who replies.</p>
+          <div class="section-head"><span class="section-index">06</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">Definitions</p></div>
+          <h2 id="definitions-title">What the terms on this page mean</h2>
+          <dl class="definitions">
+            <div><dt>Web 4.0 Contrivance</dt><dd>Web 4.0 is the name for the intelligent web: AI agents form the interface layer, and memory is shared across version control, databases, and decentralized ledgers. A contrivance, in the sense used here, is a smaller, cleverer mechanism that replaces an entire category of software with less overhead. Enoch is a Web 4.0 Contrivance in that sense: it replaces a trusted third party record keeper with a hash and a public ledger anchor.</dd></div>
+            <div><dt>Trust as a Service (TaaS)</dt><dd>Enoch provides tamper evidence as a service: the customer keeps its records and keys, Enoch anchors hashes to the public ledger and provides the means to verify them, and no Enoch account is needed to check a proof. TaaS is a label for that service model, not a standard and not a certification.</dd></div>
+            <div><dt>Private record system</dt><dd>Your private record system is the customer controlled deployment described on the technical page as a private Hedera instance. See the full definitions on the <a href="/#definitions">technical page</a>.</dd></div>
+          </dl>
         </div>
       </section>
--->
+
+      <section class="section" id="founder" aria-labelledby="founder-title">
+        <div class="container">
+          <div class="section-head"><span class="section-index">07</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">Who you are talking to</p></div>
+          <h2 id="founder-title">The team behind Enoch</h2>
+          <p class="section-intro">Enoch is built by The Good Code Company in Toronto. It started because small firms deserve the same record protection that big companies pay millions for. When you email enoch@goodcode.ca, a person on the Enoch team replies.</p>
+        </div>
+      </section>
+
 
       <section class="closing" aria-labelledby="closing-title">
         <div class="container closing-inner">
           <div>
-            <div class="section-head"><span class="section-index">06</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label" style="color:var(--on-dark-muted)">Talk to us</p></div>
+            <div class="section-head"><span class="section-index">08</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label" style="color:var(--on-dark-muted)">Talk to us</p></div>
             <h2 id="closing-title">Tell us about your records problem</h2>
             <p>Enoch is in development. We are talking with small firms about pilot projects, starting with teams that can describe one specific records headache.</p>
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a class="button primary" href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">Discuss a pilot
+          <a class="button primary" href="/pilot/">Apply for a pilot
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="kit-signup" style="margin-top: 16px;">
-            <p style="font-size: 14px; color: var(--muted); margin-bottom: 8px;">Or, subscribe for updates.</p>
+            <p style="font-size: 14px; color: var(--muted); margin-bottom: 8px;">Or, <a href="/pricing/">see pricing</a>, <a href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">discuss a pilot by email</a>, or subscribe for updates.</p>
             <form class="kit-custom-form" novalidate>
-              <label class="visually-hidden" for="kit-email-es">Work email</label>
-              <input id="kit-email-es" type="email" name="email_address" placeholder="work email" required autocomplete="email"
+              <label class="visually-hidden" for="kit-email-es">Email address</label>
+              <input id="kit-email-es" type="email" name="email_address" placeholder="email address" required autocomplete="email"
                 style="border: 1px solid var(--hairline); background: var(--surface); color: inherit;" />
               <button type="submit" class="button secondary"><span class="btn-text">Sign up</span></button>
             </form>
             <p class="kit-feedback" role="status" aria-live="polite"></p>
+            <p class="kit-privacy" style="font-size: 13px; color: var(--muted); margin-top: 8px;">Your address goes to Kit, our email provider, for Enoch updates only. See our <a href="/privacy/">Privacy Policy</a>. Prefer email? Write to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>.</p>
           </div>
           </div>
         </div>
@@ -1205,239 +585,33 @@
 
     <footer>
       <div class="container footer-inner">
-        <span>© <span id="year">2026</span> Enoch, a Web 4.0 Contrivance engineered by <a href="https://goodcode.ca" style="color:inherit">The Good Code Company</a>.</span>
+        <span>© <span id="year">2026</span> Enoch, a <a href="#definitions">Web 4.0 Contrivance</a> engineered by <a href="https://goodcode.ca" style="color:inherit">The Good Code Company</a>.</span>
         <span class="mono">43.6532° N · 79.3832° W · TORONTO</span>
         <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>
       </div>
+      <div class="container footer-links">
+        <a href="/pricing/">Pricing</a>
+        <a href="/pilot/">Apply for a pilot</a>
+        <a href="/verify/">Verify</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/cookies/">Cookie Policy</a>
+        <button type="button" class="cookie-settings" id="cookie-settings">Cookie settings</button>
+      </div>
     </footer>
 
-    <script>
-      (function () {
-        var year = document.getElementById("year");
-        if (year) year.textContent = String(new Date().getFullYear());
-      })();
-    </script>
 
-    <script>
-      (function () {
-        'use strict';
-        /* Design polish: scroll-linked word reveal (item 2). No-op under
-           reduced motion or without IntersectionObserver; the paragraph
-           stays fully visible in every fallback case. */
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce) return;
-        if (!('IntersectionObserver' in window)) return;
-        var targets = document.querySelectorAll('[data-word-reveal]');
-        if (!targets.length) return;
-        function split(el) {
-          var words = el.textContent.trim().split(/\s+/);
-          el.textContent = '';
-          words.forEach(function (w) {
-            var s = document.createElement('span');
-            s.className = 'w';
-            s.textContent = w;
-            el.appendChild(s);
-            el.appendChild(document.createTextNode(' '));
-          });
-          return el.querySelectorAll('.w');
-        }
-        targets.forEach(function (el) {
-          el.classList.add('word-reveal');
-          var spans = split(el);
-          var n = spans.length;
-          var done = false;
-          var listening = false;
-          function update() {
-            if (done) return;
-            var r = el.getBoundingClientRect();
-            var vh = window.innerHeight || document.documentElement.clientHeight;
-            /* progress 0 when the block first enters view, 1 when its top
-               reaches 35% of the viewport height */
-            var p = (vh - r.top) / (vh - vh * 0.35);
-            p = Math.max(0, Math.min(1, p));
-            for (var i = 0; i < n; i++) {
-              var wp = Math.max(0, Math.min(1, p * n - i));
-              spans[i].style.opacity = (0.45 + 0.55 * wp).toFixed(2);
-            }
-            if (p >= 1) {
-              done = true;
-              window.removeEventListener('scroll', onScroll, { passive: true });
-            }
-          }
-          function onScroll() { requestAnimationFrame(update); }
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                update();
-                if (!listening) {
-                  listening = true;
-                  window.addEventListener('scroll', onScroll, { passive: true });
-                }
-              }
-            });
-          }, { threshold: 0.15 });
-          io.observe(el);
-          update();
-        });
-      })();
-    </script>
+    <script src="/assets/enoch.js" defer></script>
+    <script src="/assets/kit.js" defer></script>
 
-<style>
-.kit-custom-form { display: flex; gap: 8px; max-width: 400px; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
-.kit-custom-form input[type="email"] {
-  flex: 1; padding: 10px 14px; border-radius: 6px; font-size: 14px;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-.kit-custom-form input[type="email"]:focus { outline: none; box-shadow: 0 0 0 2px rgba(23,113,79,.25); }
-.kit-custom-form button[type="submit"] { white-space: nowrap; transition: opacity .2s ease; }
-.kit-custom-form button[type="submit"]:disabled { opacity: .6; cursor: wait; }
-.kit-custom-form button[type="submit"].loading .btn-text::after {
-  content: ''; display: inline-block; width: 12px; height: 12px; margin-left: 8px;
-  border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%;
-  animation: kit-spin .7s linear infinite; vertical-align: -1px;
-}
-@keyframes kit-spin { to { transform: rotate(360deg); } }
-p.kit-feedback {
-  margin-top: 10px; font-size: 14px !important; font-style: italic; max-height: 0; overflow: hidden; opacity: 0;
-  transition: max-height .3s ease, opacity .3s ease, margin-top .3s ease;
-}
-.kit-feedback.show { max-height: 60px; opacity: 1; }
-.kit-feedback.success { color: #17714f; }
-.kit-feedback.error { color: #b3261e; }
-.kit-signup { animation: kit-fade-in .5s ease; }
-@keyframes kit-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-</style>
-<script>
-var FREE_EMAIL_DOMAINS = [
-  // Google
-  'gmail.com', 'googlemail.com',
-  // Yahoo
-  'yahoo.com', 'yahoo.co.uk', 'yahoo.ca', 'yahoo.com.au', 'yahoo.fr', 'yahoo.de', 'yahoo.es', 'yahoo.it',
-  'yahoo.co.jp', 'yahoo.com.br', 'yahoo.com.mx', 'yahoo.com.ar', 'yahoo.co.in', 'ymail.com', 'rocketmail.com',
-  // Microsoft
-  'outlook.com', 'outlook.fr', 'outlook.de', 'outlook.es', 'outlook.it', 'outlook.com.au', 'outlook.co.uk',
-  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'hotmail.de', 'hotmail.es', 'hotmail.it', 'hotmail.com.au',
-  'hotmail.ca', 'live.com', 'live.co.uk', 'live.fr', 'live.de', 'live.ca', 'live.com.au', 'msn.com',
-  // Apple
-  'icloud.com', 'me.com', 'mac.com',
-  // AOL
-  'aol.com', 'aol.co.uk', 'aol.fr', 'aol.de',
-  // Proton
-  'protonmail.com', 'proton.me', 'pm.me', 'protonmail.ch',
-  // Tutanota
-  'tutanota.com', 'tutanota.de', 'tutamail.com', 'tuta.io', 'keemail.me',
-  // Zoho
-  'zoho.com', 'zohomail.com',
-  // Yandex
-  'yandex.com', 'yandex.ru', 'yandex.ua', 'yandex.kz', 'yandex.by', 'ya.ru',
-  // Mail.ru
-  'mail.ru', 'inbox.ru', 'list.ru', 'bk.ru', 'internet.ru',
-  // GMX / Web.de / 1&1
-  'gmx.com', 'gmx.net', 'gmx.de', 'gmx.fr', 'gmx.es', 'web.de', 'online.de',
-  // Other major free providers
-  'mail.com', 'email.com', 'usa.com', 'post.com',
-  'lycos.com', 'mail.lycos.com',
-  'rediffmail.com',
-  'sina.com', 'sina.cn', '163.com', '126.com', 'qq.com', 'foxmail.com',
-  'naver.com', 'daum.net', 'hanmail.net',
-  // Disposable / temporary email services
-  '10minutemail.com', '10minutemail.net', 'temp-mail.org', 'tempmail.com',
-  'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'sharklasers.com',
-  'mailinator.com', 'yopmail.com', 'dispostable.com', 'fakeinbox.com',
-  'throwawaymail.com', 'trashmail.com', 'trashmail.net', 'tempmail.net',
-  'getnada.com', 'mohmal.com', 'emailondeck.com', 'mytemp.email',
-  'tempail.com', 'tmpmail.org', 'tmpmail.net', 'maildrop.cc', 'mailnesia.com',
-  'mintemail.com', 'mytrashmail.com', 'spamgourmet.com', 'mailexpire.com'
-];
-(function() {
-  document.querySelectorAll('.kit-custom-form').forEach(function(form) {
-    var emailInput = form.querySelector('input[type="email"]');
-    var submitBtn = form.querySelector('button[type="submit"]');
-    var btnText = submitBtn.querySelector('.btn-text');
-    var feedback = form.parentElement.querySelector('.kit-feedback');
-    
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var email = emailInput.value.trim();
-      
-      // Basic email validation
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showFeedback('Please enter a valid email address.', 'error');
-        emailInput.focus();
-        return;
-      }
-
-      // Block free email providers, require a company domain
-      var domain = email.split('@')[1].toLowerCase();
-      if (FREE_EMAIL_DOMAINS.indexOf(domain) !== -1) {
-        showFeedback('Please use your company email address.', 'error');
-        emailInput.focus();
-        return;
-      }
-      
-      // Loading state
-      submitBtn.disabled = true;
-      submitBtn.classList.add('loading');
-      btnText.textContent = 'Subscribing...';
-      hideFeedback();
-      
-      var formData = new FormData();
-      formData.append('email_address', email);
-      
-      fetch('https://app.kit.com/forms/10064828/subscriptions', {
-        method: 'POST',
-        body: formData,
-        mode: 'no-cors'
-      }).then(function() {
-        // Success - show confirmation
-        form.style.display = 'none';
-        showFeedback('Success! Check your email to confirm your subscription.', 'success');
-      }).catch(function() {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('loading');
-        btnText.textContent = 'Sign up';
-        showFeedback('Something went wrong. Please try again.', 'error');
-      });
-    });
-    
-    function showFeedback(msg, type) {
-      feedback.textContent = msg;
-      feedback.className = 'kit-feedback show ' + type;
-    }
-    
-    function hideFeedback() {
-      feedback.className = 'kit-feedback';
-    }
-  });
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  /* Round 2: mobile hamburger menu. */
-  var burger = document.querySelector('.nav-burger');
-  var menu = document.getElementById('nav-menu');
-  if (!burger || !menu) return;
-  function setOpen(open) {
-    document.body.classList.toggle('nav-open', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  burger.addEventListener('click', function () {
-    setOpen(!document.body.classList.contains('nav-open'));
-  });
-  menu.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (a) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1024) setOpen(false);
-  });
-})();
-</script>
+    <div class="consent-banner" id="consent-banner" hidden role="dialog" aria-label="Cookie consent">
+      <div class="container consent-inner">
+        <p>We use Google Analytics to understand how this site is used. Analytics loads only if you accept. Read our <a href="/cookies/">Cookie Policy</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+        <div class="consent-actions">
+          <button type="button" class="button primary" id="consent-accept">Accept analytics</button>
+          <button type="button" class="button secondary" id="consent-decline">Decline</button>
+        </div>
+      </div>
+    </div>
 </body>
 </html>
