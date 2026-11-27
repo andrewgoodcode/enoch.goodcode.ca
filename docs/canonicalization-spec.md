@@ -1,8 +1,12 @@
-# Enoch canonicalization specification, version 1.0
+# Enoch canonicalization specification, version 1.1
 
-DRAFT FOR REVIEW, NOT LIVE. Prepared for Andrew St. Bernard to approve word for word. A lawyer or a Hedera-savvy reviewer should check it before the first real anchor is submitted. This document defines how a record is turned into the exact bytes that are hashed and anchored. It does not claim anything about what Enoch proves beyond what this spec itself defines.
+APPROVED Nov 26, 2026, word for word, by Andrew St. Bernard, with three cross-reference fixes: "section 8" changed to "section 9" in section 3.3 (open questions 1 and 2) and section 6 (open question 3). A lawyer or a Hedera-savvy reviewer should check it before the first real anchor is submitted. This document defines how a record is turned into the exact bytes that are hashed and anchored. It does not claim anything about what Enoch proves beyond what this spec itself defines.
 
-Status: draft. No real anchor exists yet. Every live value (topic ID, sequence number, consensus timestamp, mirror node) is marked TO BE FILLED IN when the anchor is created. Do not invent one.
+Approval record, Nov 26, 2026: first anchor is the sample envelope EN-2026-0001 from section 8. Mirror node: mainnet-public.mirrornode.hedera.com. record_id assignment: The Good Code Company assigns sequence numbers in order per year, starting with EN-2026-0001. Known limit, accepted for the sample: the spec proves the envelope has not changed, not that the file contents have not changed, because the file field carries a name only, no content hash. That must be revisited before the first pilot anchor with real client data.
+
+Version 1.1, approved Nov 26, 2026: the HCS message gains a fourth item, `domain`, carrying `enoch.goodcode.ca`, so the ledger record names the product it belongs to. The domain sits outside the hashed envelope, so the envelope bytes and the digest are unchanged and the sample digest still verifies exactly. The exact message approved for the first anchor is in section 8. No personal information appears in the message: no name, no email, no account ID, no key material.
+
+Status: approved. No real anchor exists yet. Every live value (topic ID, sequence number, consensus timestamp, mirror node) is marked TO BE FILLED IN when the anchor is created. Do not invent one.
 
 Related work: the ten steps in `enoch-real-anchor-steps.md` in the repo root. This spec is step 3 of that list, pulled forward by Andrew's decision on Nov 26, 2026. It is also the document named as "to be created" in the definitions section on the home page and in the evidence export sample on `/verify/`.
 
@@ -50,9 +54,9 @@ Rules:
 
 **record_id.** Format: `EN-YYYY-NNNN`, where `YYYY` is the four digit calendar year the record was captured, and `NNNN` is a four digit, zero padded sequence number. Example: `EN-2026-0001`. Only ASCII uppercase letters, digits, and hyphens are allowed. Any other character makes the envelope invalid.
 
-**event.** Format: lowercase letters and a single dot, in the form `object.action`. The only event name defined in this version is `document.captured`, meaning a document was captured into the record set. No other event name is defined. An event name not listed in this spec makes the envelope invalid under this version. See open question 1 in section 8.
+**event.** Format: lowercase letters and a single dot, in the form `object.action`. The only event name defined in this version is `document.captured`, meaning a document was captured into the record set. No other event name is defined. An event name not listed in this spec makes the envelope invalid under this version. See open question 1 in section 9.
 
-**file.** Format: the base file name only, with no path, no directory separator, and no drive letter. Example: `engagement-letter.pdf`. The file name is recorded as stored, exactly as given, including its extension and its case. A file name containing a `/`, a `\`, or a `:` makes the envelope invalid. This field carries the file name only. It does not carry a hash of the file contents. See open question 2 in section 8.
+**file.** Format: the base file name only, with no path, no directory separator, and no drive letter. Example: `engagement-letter.pdf`. The file name is recorded as stored, exactly as given, including its extension and its case. A file name containing a `/`, a `\`, or a `:` makes the envelope invalid. This field carries the file name only. It does not carry a hash of the file contents. See open question 2 in section 9.
 
 **captured_at.** Format: UTC date and time in ISO 8601, as `YYYY-MM-DDTHH:MM:SSZ`. Example: `2026-10-15T21:42:18Z`. Rules: the date and time are always in UTC, the separator between date and time is a literal `T`, the time has hours, minutes, and seconds, there are no fractional seconds, and the string ends with a literal `Z`. Any other form, including a numeric timezone offset such as `+00:00`, a missing `Z`, or fractional seconds, makes the envelope invalid.
 
@@ -95,15 +99,18 @@ Browser: encode the envelope string as UTF-8 with `TextEncoder`, hash it with `c
 
 ## 6. The HCS message format
 
-When a digest is anchored on Hedera Consensus Service, the HCS message contains three items:
+When a digest is anchored on Hedera Consensus Service, the HCS message contains four items:
 
-1. `spec`: the spec version, as defined in section 7 of this document (for this version, `1.0`).
+1. `spec`: the spec version, as defined in section 7 of this document (for this version, `1.1`).
 2. `digest`: the SHA-256 digest from section 4, as 64 lowercase hex characters.
 3. `envelope`: the full canonical envelope string from section 3.
+4. `domain`: the product the record belongs to, `enoch.goodcode.ca`.
 
 Reason for including the envelope: a verifier who has only the digest cannot recompute it without the envelope, and a digest alone does not say what was anchored. Putting the envelope in the message makes verification self-contained: anyone who reads the message can rebuild the bytes, hash them, and check the result, using only the message and this spec. The digest binds the envelope, so an envelope that was changed after anchoring will not match the digest.
 
-Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The sample file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first real anchor, and is listed as open question 3 in section 8. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
+Reason for including the domain: the ledger record names the product the record belongs to. The domain is not part of the hashed envelope, so it does not change the digest, and a verifier ignores it when recomputing the hash.
+
+Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The sample file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first real anchor, and is listed as open question 3 in section 9. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
 
 What is NOT in the message: no Hedera account ID, no key, no secret, and no record content. Only the digest and the envelope are anchored. The record content itself stays with the record holder.
 
@@ -117,7 +124,9 @@ Values to be filled in when the anchor is created (do not invent these now):
 
 ## 7. Versioning
 
-This document is version 1.0. The version is recorded in the HCS message as the `spec` field, not inside the hashed envelope. That is deliberate: putting the version inside the envelope would change the digest whenever the spec version changes, even if the record did not change, and it would make old digests unverifiable under the new text. Recording the version alongside the digest keeps old anchors verifiable under the version that was current when they were created.
+This document is version 1.1. The version is recorded in the HCS message as the `spec` field, not inside the hashed envelope. That is deliberate: putting the version inside the envelope would change the digest whenever the spec version changes, even if the record did not change, and it would make old digests unverifiable under the new text. Recording the version alongside the digest keeps old anchors verifiable under the version that was current when they were created.
+
+Version history: 1.0, drafted Nov 26, 2026 and approved the same day. 1.1, approved Nov 26, 2026, adds the `domain` item to the HCS message in section 6. The envelope, the serialization, the encoding, and the hash function are unchanged from 1.0, so digests computed under 1.0 still verify exactly under 1.1.
 
 Rules:
 
@@ -141,6 +150,12 @@ SHA-256 digest:
 ```
 
 This digest was recomputed from the envelope above with `sha256sum` while writing this spec, and it matches the digest shown on the Enoch home page, the simplify page, and the `/verify/` page exactly. The recomputation used the shell command in section 5, with no trailing newline.
+
+The exact HCS message approved Nov 26, 2026 for the first anchor, with the domain item from section 6:
+
+```
+{"spec":"1.1","digest":"01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284","envelope":"record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z","domain":"enoch.goodcode.ca"}
+```
 
 This example is illustrative only. It is not a live anchor. There is no topic, sequence, consensus timestamp, or mirror node for it, and none is claimed here.
 
