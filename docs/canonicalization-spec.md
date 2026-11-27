@@ -6,7 +6,7 @@ Approval record, Nov 26, 2026: first anchor is the sample envelope EN-2026-0001 
 
 Version 1.1, approved Nov 26, 2026: the HCS message gains a fourth item, `domain`, carrying `enoch.goodcode.ca`, so the ledger record names the product it belongs to. The domain sits outside the hashed envelope, so the envelope bytes and the digest are unchanged and the sample digest still verifies exactly. The exact message approved for the first anchor is in section 8. No personal information appears in the message: no name, no email, no account ID, no key material.
 
-Status: approved. No real anchor exists yet. Every live value (topic ID, sequence number, consensus timestamp, mirror node) is marked TO BE FILLED IN when the anchor is created. Do not invent one.
+Status: approved. First real anchor created Nov 27, 2026: topic 0.0.10969062, message sequence 1, consensus timestamp 1795762310.008500013. The live values in this spec are filled in from that anchor. Do not invent one.
 
 Related work: the ten steps in `enoch-real-anchor-steps.md` in the repo root. This spec is step 3 of that list, pulled forward by Andrew's decision on Nov 26, 2026. It is also the document named as "to be created" in the definitions section on the home page and in the evidence export sample on `/verify/`.
 
