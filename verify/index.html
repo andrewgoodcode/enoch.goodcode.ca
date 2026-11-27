@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#08111a" />
-    <meta name="description" content="Recompute a SHA-256 digest in your browser and see what a live Enoch verification will need. No live anchor exists yet." />
+    <meta name="description" content="Recompute a SHA-256 digest in your browser and check it against the live Enoch anchor on Hedera mainnet, topic 0.0.10969062." />
     <link rel="canonical" href="https://enoch.goodcode.ca/verify/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Enoch" />
     <meta property="og:title" content="Enoch | Verify a record | Enoch" />
-    <meta property="og:description" content="Recompute a SHA-256 digest in your browser and see what a live Enoch verification will need. No live anchor exists yet." />
+    <meta property="og:description" content="Recompute a SHA-256 digest in your browser and check it against the live Enoch anchor on Hedera mainnet, topic 0.0.10969062." />
     <meta property="og:url" content="https://enoch.goodcode.ca/verify/" />
     <meta property="og:image" content="https://enoch.goodcode.ca/og-image.jpg" />
     <meta property="og:image:alt" content="Enoch: tamper-evident records for regulated enterprises" />
@@ -18,7 +18,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Enoch | Verify a record | Enoch" />
-    <meta name="twitter:description" content="Recompute a SHA-256 digest in your browser and see what a live Enoch verification will need. No live anchor exists yet." />
+    <meta name="twitter:description" content="Recompute a SHA-256 digest in your browser and check it against the live Enoch anchor on Hedera mainnet, topic 0.0.10969062." />
     <meta name="twitter:image" content="https://enoch.goodcode.ca/og-image.jpg" />
 <script type="application/ld+json">
 {
@@ -389,10 +389,6 @@
           <div class="section-head"><span class="section-index">VERIFY</span><p class="section-label">Verify a record</p></div>
           <h1 id="verify-title">Verify a record</h1>
           <p class="section-intro">Recompute a SHA-256 digest in your browser and compare it with the anchored digest. Nothing you enter here is sent anywhere. The check runs entirely on your device.</p>
-          <div class="draft-notice" role="note" aria-label="Verification status">
-            <p class="draft-label">NO LIVE ANCHOR EXISTS YET</p>
-            <p>Enoch has no live Hedera anchor yet, so there is no real topic, sequence, or mirror node record to check. The example below is illustrative only. The SHA-256 digest in the example is real and recomputes exactly. A live verification path, with a real HashScan link and a named mirror node, will be added here once the first real anchor exists.</p>
-          </div>
           <h2>SHA-256 verifier</h2>
           <div class="verifier">
             <div class="verifier-body">
@@ -408,10 +404,10 @@
               <p style="font-size: 14px;">The same check from a terminal: <span class="mono" style="font-size: 12.5px;">printf 'record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z' | sha256sum</span></p>
             </div>
           </div>
-          <h2>What a live verification will need</h2>
-          <p>When a real anchor exists, this page will show, for each anchored record: the original record string, the SHA-256 digest, the Hedera topic and message sequence number, the consensus timestamp, and a link to the live record on HashScan. The auditor recomputes the digest with standard tooling or this verifier, then checks the referenced message through a compatible mirror node that retains it. No Enoch account, permission, or service dependency is required.</p>
-          <h2>Evidence export sample</h2>
-          <p>An evidence export carries the inputs and the receipt needed to reproduce the digest and locate its exact Hedera message. This is a sample of the format. Fields marked in brackets do not exist yet, because no real anchor exists.</p>
+          <h2>What verification needs</h2>
+          <p>The first record, EN-2026-0001, is anchored on Hedera mainnet, topic <a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a>, message sequence 1, consensus timestamp 2026-11-27T06:51:50.008500013Z. For each anchored record, this page shows the original record string, the SHA-256 digest, the Hedera topic and message sequence number, the consensus timestamp, and a link to the live record on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>. The auditor recomputes the digest with standard tooling or this verifier, then checks the referenced message through the mirror node named below, which retains it. No Enoch account, permission, or service dependency is required.</p>
+          <h2>Evidence export</h2>
+          <p>An evidence export carries the inputs and the receipt needed to reproduce the digest and locate its exact Hedera message. This is the evidence export for the first anchored record, EN-2026-0001. Every field below is the real value from the live anchor.</p>
           <pre class="code-sample">{
   "record_id": "EN-2026-0001",
   "event": "document.captured",
@@ -419,16 +415,22 @@
   "captured_at": "2026-10-15T21:42:18Z",
   "algorithm": "SHA-256",
   "digest": "01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284",
-  "canonicalization": "[specification to be created]",
+  "canonicalization": "Enoch canonicalization specification, version 1.1",
   "network": "Hedera mainnet",
-  "topic": "[to be added when a real anchor exists]",
-  "sequence": "[to be added when a real anchor exists]",
-  "consensus_timestamp": "[to be added when a real anchor exists]",
-  "mirror_node": "[no mirror node named yet]",
+  "topic": "0.0.10969062",
+  "sequence": 1,
+  "consensus_timestamp": "1795762310.008500013",
+  "mirror_node": "mainnet-public.mirrornode.hedera.com",
+  "hashscan": "https://hashscan.io/mainnet/topic/0.0.10969062/messages",
+  "domain": "enoch.goodcode.ca",
+  "payer": "0.0.8077235",
+  "transaction_id": "0.0.8077235-1795762296-025153509",
+  "running_hash": "e3DGqMqjSW7soBQR2XPY2mjfKvDEGtyX94bat7TwMl4ExWuCj/URjLgJ8qwExCNl",
   "signer": "customer-held key"
 }</pre>
+          <p>How the digest is computed is defined by the <a href="/docs/canonicalization-spec.md">canonicalization specification, version 1.1</a>. A verifier recomputes the digest from the envelope above and compares it with the digest in the anchored message.</p>
           <h2>Mirror node</h2>
-          <p>No mirror node is named yet. Verification will use a compatible mirror node that retains the referenced message, and the node will be named here with its address once it is chosen. Verification does not depend on Enoch remaining available.</p>
+          <p>Verification uses the public mirror node mainnet-public.mirrornode.hedera.com, which retains the referenced message. Check the message directly through the <a href="https://mainnet-public.mirrornode.hedera.com/api/v1/topics/0.0.10969062/messages">mirror node API</a> or on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>. Verification does not depend on Enoch remaining available.</p>
         </div>
       </section>
     </main>

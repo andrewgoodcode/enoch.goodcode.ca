@@ -266,18 +266,24 @@
             <div class="receipt-panel">
               <span class="receipt-corner" aria-hidden="true"></span>
               <div class="receipt-head">
-                <span>VERIFICATION RECEIPT · ILLUSTRATIVE EXAMPLE</span>
-                <span class="verified">NOT A LIVE VERIFICATION</span>
+                <span>VERIFICATION RECEIPT · LIVE ANCHOR</span>
+                <span class="verified">LIVE VERIFICATION</span>
               </div>
               <div class="receipt-body">
-                <p class="receipt-notice">ILLUSTRATIVE EXAMPLE ONLY. The SHA-256 digest below is real. No live Hedera anchor exists yet, so there is no topic or sequence to check. See <a href="/verify/">how verification will work</a>.</p>
+                <p class="receipt-notice">LIVE ANCHOR. The SHA-256 digest below is real and recomputes in your browser. It is anchored on Hedera mainnet, topic <a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a>, message sequence 1. Check the live record on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>, or see <a href="/verify/">how verification works</a>.</p>
                 <p class="receipt-label">DIGITAL FINGERPRINT OF RECORD</p>
-                <p class="hash" aria-label="Example SHA-256 digest: 01ae732d 5bf4476f 8159d2a0 2e23c58a 6f33044d 0dae2d0b d8a605c0 57187284"><span class="grp">01ae732d</span><span class="sep"> </span><span class="grp">5bf4476f</span><span class="sep"> </span><span class="grp">8159d2a0</span><span class="sep"> </span><span class="grp">2e23c58a</span><span class="sep"> </span><span class="grp">6f33044d</span><span class="sep"> </span><span class="grp">0dae2d0b</span><span class="sep"> </span><span class="grp">d8a605c0</span><span class="sep"> </span><span class="grp">57187284</span></p>
+                <p class="hash" aria-label="SHA-256 digest: 01ae732d 5bf4476f 8159d2a0 2e23c58a 6f33044d 0dae2d0b d8a605c0 57187284"><span class="grp">01ae732d</span><span class="sep"> </span><span class="grp">5bf4476f</span><span class="sep"> </span><span class="grp">8159d2a0</span><span class="sep"> </span><span class="grp">2e23c58a</span><span class="sep"> </span><span class="grp">6f33044d</span><span class="sep"> </span><span class="grp">0dae2d0b</span><span class="sep"> </span><span class="grp">d8a605c0</span><span class="sep"> </span><span class="grp">57187284</span></p>
+                <p class="receipt-label">CANONICAL RECORD ENVELOPE</p>
+                <p class="hash" style="font-size: 13px;">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
                 <dl class="receipt-fields">
                   <div class="receipt-row"><dt>network</dt><dd>Hedera public ledger</dd></div>
-                  <div class="receipt-row"><dt>public timestamp</dt><dd>2026-10-15T21:42:18.204Z</dd></div>
+                  <div class="receipt-row"><dt>topic</dt><dd><a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a></dd></div>
+                  <div class="receipt-row"><dt>sequence</dt><dd>1</dd></div>
+                  <div class="receipt-row"><dt>consensus timestamp</dt><dd>2026-11-27T06:51:50.008500013Z</dd></div>
+                  <div class="receipt-row"><dt>mirror node</dt><dd>mainnet-public.mirrornode.hedera.com</dd></div>
+                  <div class="receipt-row"><dt>spec</dt><dd>canonicalization spec 1.1</dd></div>
                   <div class="receipt-row"><dt>signed by</dt><dd>your key</dd></div>
-                  <div class="receipt-row"><dt>status</dt><dd class="match">hash match (example only)</dd></div>
+                  <div class="receipt-row"><dt>status</dt><dd class="match">hash match, live anchor</dd></div>
                 </dl>
                 <div class="receipt-flow" aria-hidden="true">
                   <span class="node">YOUR RECORD</span>
@@ -288,7 +294,7 @@
                   <span class="arrow">→</span>
                   <span class="node">PUBLIC LEDGER</span>
                   <span class="arrow">→</span>
-                  <span class="node ok">EXAMPLE ONLY</span>
+                  <span class="node ok">LIVE ANCHOR</span>
                 </div>
               </div>
             </div>
