@@ -69,7 +69,7 @@
           "name": "What exactly goes on Hedera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A SHA-256 hash computed over a canonical package containing the record bytes and a metadata envelope with the record ID, event type, filename, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. The envelope, including the filename, is published on the public ledger. Record contents and personal data stay on the private side and do not go on the ledger."
+            "text": "A SHA-256 hash computed over a canonical envelope only, containing the record ID, event type, filename, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. The envelope, including the filename, is published on the public ledger. Record contents and personal data stay on the private side and do not go on the ledger. Known limit: the hash proves the envelope has not changed, not that the file contents have not changed, because the file field carries a name only, no content hash."
           }
         },
         {
@@ -1014,7 +1014,7 @@
           </div>
           <div>
             <section class="faq-group" aria-labelledby="faq-proof"><h3 id="faq-proof"><span class="n">A</span> TRUST AND PROOF</h3>
-              <details><summary>What exactly goes on Hedera?</summary><p>A SHA-256 hash computed over a canonical package containing the record bytes and a metadata envelope with the record ID, event type, filename, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. The envelope, including the filename, is published on the public ledger. Record contents and personal data stay on the private side and do not go on the ledger.</p></details>
+              <details><summary>What exactly goes on Hedera?</summary><p>A SHA-256 hash computed over a canonical envelope only, containing the record ID, event type, filename, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. The envelope, including the filename, is published on the public ledger. Record contents and personal data stay on the private side and do not go on the ledger. Known limit: the hash proves the envelope has not changed, not that the file contents have not changed, because the file field carries a name only, no content hash.</p></details>
               <details><summary>What does a successful verification prove?</summary><p>It proves that the supplied record is byte-identical to the record anchored at the Hedera consensus time. It does not prove that the content was truthful or establish authorship beyond custody of the signing key.</p></details>
               <details><summary>Who controls the anchoring keys?</summary><p>The customer. Enoch cannot create or sign records on a customer's behalf. This prevents a vendor insider from silently fabricating a customer record and stamping it as genuine.</p></details>
               <details><summary>How are corrections handled?</summary><p>A correction becomes a new, superseding record that is anchored separately. The original remains visible and the version chain preserves the complete history.</p></details>
