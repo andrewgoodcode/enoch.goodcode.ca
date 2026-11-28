@@ -264,6 +264,9 @@
   .consent-banner .button { min-height: 44px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 3px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
   .consent-banner .button.primary { background: var(--on-dark); color: var(--navy); }
   .consent-banner .button.secondary { color: var(--on-dark); border-color: rgba(237, 243, 240, 0.28); background: transparent; }
+
+  /* Audit fix E5: was an inline style on the architecture diagram wrapper. */
+  .deck-frame { border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; background: var(--surface); margin: 16px 0; }
 </style>
 <!-- Google Analytics loads only after consent, see /assets/consent.js (audit fix B4) -->
 <script src="/assets/consent.js"></script>
@@ -332,7 +335,7 @@
   <section class="slide" data-n="5">
     <div class="kicker">SEC. 05 &mdash; Architecture</div>
     <h2>How the pieces connect.</h2>
-    <div style="border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; background: var(--surface); margin: 16px 0;">
+    <div class="deck-frame">
 <svg viewBox="-90 0 2100 900" role="img" aria-label="Enoch system architecture diagram" id="diagram">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -611,58 +614,8 @@
 
 <div class="private-note">PRIVATE DECK &middot; NOT INDEXED &middot; DO NOT DISTRIBUTE</div>
 
-<script>
-(function () {
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var prev = document.getElementById('prev');
-  var next = document.getElementById('next');
-  var counter = document.getElementById('counter');
-  var i = 0;
-  function show(n) {
-    i = Math.max(0, Math.min(slides.length - 1, n));
-    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
-    prev.disabled = i === 0;
-    next.disabled = i === slides.length - 1;
-    counter.textContent = (i + 1) + ' / ' + slides.length;
-    window.scrollTo(0, 0);
-  }
-  prev.addEventListener('click', function () { show(i - 1); });
-  next.addEventListener('click', function () { show(i + 1); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(i - 1);
-    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(i + 1); }
-  });
-  var h = location.hash.match(/slide-(\d+)/);
-  if (h) show(parseInt(h[1], 10) - 1);
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  /* Round 2: mobile hamburger menu. */
-  var burger = document.querySelector('.nav-burger');
-  var menu = document.getElementById('nav-menu');
-  if (!burger || !menu) return;
-  function setOpen(open) {
-    document.body.classList.toggle('nav-open', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  burger.addEventListener('click', function () {
-    setOpen(!document.body.classList.contains('nav-open'));
-  });
-  menu.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a') : null;
-    if (a) setOpen(false);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setOpen(false);
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1024) setOpen(false);
-  });
-})();
-</script>
+<script src="/assets/deck-slides.js"></script>
+<script src="/assets/deck-nav.js"></script>
 
 <div class="consent-banner" id="consent-banner" hidden role="dialog" aria-label="Cookie consent">
   <div class="container consent-inner">

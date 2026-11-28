@@ -213,16 +213,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>Enoch | Proof your records haven't been changed</title>
     <link rel="stylesheet" href="/assets/enoch.css" />
-  <style>
-    .block p { max-width: 780px; }
-    .architecture-note p { max-width: 780px; }
-  </style>
   <!-- Google Analytics loads only after consent, see /assets/consent.js (audit fix B4) -->
   <script src="/assets/consent.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
-    <nav class="site-nav anim" style="--d:0s" aria-label="Primary navigation">
+    <nav class="site-nav anim anim-delay-0" aria-label="Primary navigation">
       <div class="container nav-inner">
         <a class="wordmark" href="/" aria-label="Enoch, home">
           <span class="name">ENOCH</span>
@@ -251,11 +247,11 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="kicker anim" style="--d:0s"><a href="#definitions" style="color:inherit">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
-              <h1 id="hero-title" class="anim" style="--d:0s">Proof your records haven't been changed</h1>
-              <p class="lede anim" style="--d:0.1s">Enoch is Trust as a Service: proof your records are untouched. It runs inside your own environment as your private record system, connected to Hedera, a public digital ledger. Your actual records stay in your systems; only a digital fingerprint of each one is recorded publicly. If anyone changes a record later, the fingerprint won't match, and anyone can check that without asking us.</p>
-              <p class="brand-story anim" style="--d:0.15s">Named for Enoch, the ancient scribe and keeper of records.</p>
-              <div class="hero-actions anim" style="--d:0.15s">
+              <p class="kicker anim anim-delay-0"><a class="link-inherit" href="#definitions">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
+              <h1 id="hero-title" class="anim anim-delay-0">Proof your records haven't been changed</h1>
+              <p class="lede anim anim-delay-1">Enoch is Trust as a Service: proof your records are untouched. It runs inside your own environment as your private record system, connected to Hedera, a public digital ledger. Your actual records stay in your systems; only a digital fingerprint of each one is recorded publicly. If anyone changes a record later, the fingerprint won't match, and anyone can check that without asking us.</p>
+              <p class="brand-story anim anim-delay-15">Named for Enoch, the ancient scribe and keeper of records.</p>
+              <div class="hero-actions anim anim-delay-15">
                 <a class="button primary" href="/pilot/">Apply for a pilot
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -274,7 +270,7 @@
                 <p class="receipt-label">DIGITAL FINGERPRINT OF RECORD</p>
                 <p class="hash" aria-label="SHA-256 digest: 01ae732d 5bf4476f 8159d2a0 2e23c58a 6f33044d 0dae2d0b d8a605c0 57187284"><span class="grp">01ae732d</span><span class="sep"> </span><span class="grp">5bf4476f</span><span class="sep"> </span><span class="grp">8159d2a0</span><span class="sep"> </span><span class="grp">2e23c58a</span><span class="sep"> </span><span class="grp">6f33044d</span><span class="sep"> </span><span class="grp">0dae2d0b</span><span class="sep"> </span><span class="grp">d8a605c0</span><span class="sep"> </span><span class="grp">57187284</span></p>
                 <p class="receipt-label">CANONICAL RECORD ENVELOPE</p>
-                <p class="hash" style="font-size: 13px;">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
+                <p class="hash hash-small">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
                 <dl class="receipt-fields">
                   <div class="receipt-row"><dt>network</dt><dd>Hedera public ledger</dd></div>
                   <div class="receipt-row"><dt>topic</dt><dd><a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a></dd></div>
@@ -314,7 +310,7 @@
             <div class="section-head"><span class="section-index">01</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">What Enoch does</p></div>
             <h2 id="what-title">Your records, with proof nobody changed them</h2>
             <p class="section-intro" data-word-reveal>Every day your firm creates records that matter: client files, financial records, approvals, correspondence. Most live in systems where someone with access could quietly change them, and you would never know. Enoch gives you a way to prove, months or years later, that a record is exactly what it was when you sealed it.</p>
-            <p class="section-intro" style="margin-top: 12px;">Built for Canadian regulated firms: law practices answering to the Law Society, clinics handling PHIPA-protected health records, accountants preparing CRA-facing workpapers.</p>
+            <p class="section-intro section-intro-gap">Built for Canadian regulated firms: law practices answering to the Law Society, clinics handling PHIPA-protected health records, accountants preparing CRA-facing workpapers.</p>
             <p class="fig-note">FIG. 01 · A timestamp in a database is just a claim.<br>A sealed fingerprint is evidence.</p>
           </div>
           <div class="problem-list">
@@ -340,7 +336,7 @@
           <h2 id="how-title">Three steps, no trust required</h2>
           <p class="section-intro">Enoch works alongside the systems you already use. It does not replace them.</p>
 
-          <div class="diagram-scroll" id="simple-diagram-scroll" style="border: 1px solid var(--hairline); border-radius: 8px; padding: 20px; background: var(--surface); margin-top: 24px;">
+          <div class="diagram-scroll diagram-scroll-box" id="simple-diagram-scroll">
           <div class="simple-diagram" role="img" aria-label="How Enoch works: your systems send records to Enoch, Enoch posts fingerprints as public proof, anyone verifies">
             <svg viewBox="0 0 1200 250" aria-hidden="true">
               <defs>
@@ -430,30 +426,30 @@
             </article>
           </div>
           <div class="pilot-stack">
-            <article class="pilot-card" style="top: 96px; transform: scale(0.97);">
+            <article class="pilot-card pilot-stack-1">
               <span class="p-phase">Phase 01 · Weeks 1-8</span>
               <h3>Setup</h3>
               <p>We install Enoch, build connectors.</p>
             </article>
-            <article class="pilot-card" style="top: 168px; transform: scale(0.98);">
+            <article class="pilot-card pilot-stack-2">
               <span class="p-phase">Phase 02 · Months 3-12</span>
               <h3>Pilot run</h3>
               <p>Records flow, proofs anchor daily.</p>
             </article>
-            <article class="pilot-card" style="top: 240px; transform: scale(0.99);">
+            <article class="pilot-card pilot-stack-3">
               <span class="p-phase">Phase 03 · End of pilot</span>
               <h3>Review</h3>
               <p>Verify together, decide next steps.</p>
             </article>
-            <article class="pilot-card" style="top: 312px;">
+            <article class="pilot-card pilot-stack-4">
               <span class="p-phase">Phase 04</span>
               <h3>Decision</h3>
               <p>When the pilot ends, you keep your records and your keys, and old fingerprints stay checkable.</p>
             </article>
           </div>
-          <div style="margin-top: 24px; border: 1px solid var(--hairline); border-radius: 8px; padding: 24px; background: var(--surface);">
-            <p style="font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px;">How we connect to your software</p>
-            <svg viewBox="0 60 1000 160" role="img" aria-label="How a connector gets built" style="width:100%;height:auto;display:block">
+          <div class="connector-callout">
+            <p class="callout-label">How we connect to your software</p>
+            <svg class="diagram-svg" viewBox="0 60 1000 160" role="img" aria-label="How a connector gets built">
   <defs>
     <marker id="int-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#52616a" stroke-width="1.5"/>
@@ -564,24 +560,24 @@
       <section class="closing" aria-labelledby="closing-title">
         <div class="container closing-inner">
           <div>
-            <div class="section-head"><span class="section-index">08</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label" style="color:var(--on-dark-muted)">Talk to us</p></div>
+            <div class="section-head"><span class="section-index">08</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label section-label-dim">Talk to us</p></div>
             <h2 id="closing-title">Tell us about your records problem</h2>
             <p>Enoch is in development. We are talking with small firms about pilot projects, starting with teams that can describe one specific records headache.</p>
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <div class="closing-actions">
           <a class="button primary" href="/pilot/">Apply for a pilot
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <div class="kit-signup" style="margin-top: 16px;">
-            <p style="font-size: 14px; color: var(--muted); margin-bottom: 8px;">Or, <a href="/pricing/">see pricing</a>, <a href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">discuss a pilot by email</a>, or subscribe for updates.</p>
+          <div class="kit-signup kit-signup-gap">
+            <p class="kit-intro">Or, <a href="/pricing/">see pricing</a>, <a href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">discuss a pilot by email</a>, or subscribe for updates.</p>
             <form class="kit-custom-form" novalidate>
               <label class="visually-hidden" for="kit-email-es">Email address</label>
-              <input id="kit-email-es" type="email" name="email_address" placeholder="email address" required autocomplete="email"
-                style="border: 1px solid var(--hairline); background: var(--surface); color: inherit;" />
+              <input class="kit-input-light" id="kit-email-es" type="email" name="email_address" placeholder="email address" required autocomplete="email"
+                />
               <button type="submit" class="button secondary"><span class="btn-text">Sign up</span></button>
             </form>
             <p class="kit-feedback" role="status" aria-live="polite"></p>
-            <p class="kit-privacy" style="font-size: 13px; color: var(--muted); margin-top: 8px;">Your address goes to Kit, our email provider, for Enoch updates only. See our <a href="/privacy/">Privacy Policy</a>. Prefer email? Write to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>.</p>
+            <p class="kit-privacy kit-privacy-note">Your address goes to Kit, our email provider, for Enoch updates only. See our <a href="/privacy/">Privacy Policy</a>. Prefer email? Write to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>.</p>
           </div>
           </div>
         </div>
@@ -591,7 +587,7 @@
 
     <footer>
       <div class="container footer-inner">
-        <span>© <span id="year">2026</span> Enoch, a <a href="#definitions">Web 4.0 Contrivance</a> engineered by <a href="https://goodcode.ca" style="color:inherit">The Good Code Company</a>.</span>
+        <span>© <span id="year">2026</span> Enoch, a <a href="#definitions">Web 4.0 Contrivance</a> engineered by <a class="link-inherit" href="https://goodcode.ca">The Good Code Company</a>.</span>
         <span class="mono">43.6532° N · 79.3832° W · TORONTO</span>
         <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>
       </div>

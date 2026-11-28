@@ -1018,3 +1018,44 @@ p.kit-feedback {
   .convo-step.is-active { animation: none; }
   .convo-progress-fill { transition: none; }
 }
+
+/* Audit fix E5: classes moved out of inline style attributes so the pages
+   can run under an enforcing CSP. Each rule below replaces one inline
+   style; the class name describes the element's role. */
+.anim-delay-0 { --d: 0s; }
+.anim-delay-1 { --d: 0.1s; }
+.anim-delay-15 { --d: 0.15s; }
+.link-inherit { color: inherit; }
+.hash-small { font-size: 13px; }
+.fig-note-tight { margin-top: 16px; }
+.section-label-dim { color: var(--on-dark-muted); }
+.section-intro-gap { margin-top: 12px; }
+.kit-signup-gap { margin-top: 16px; }
+.kit-signup .kit-intro { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.kit-signup .kit-privacy-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.kit-input-dark { border: 1px solid var(--line-dark-strong); background: transparent; color: var(--on-dark); }
+.kit-input-light { border: 1px solid var(--hairline); background: var(--surface); color: inherit; }
+.expected-digest { font-size: 12px; }
+.terminal-cmd { font-size: 12.5px; }
+.terminal-note { font-size: 14px; }
+.verify-btn-link { text-decoration: none; display: inline-block; }
+.arch-diagram-frame { margin: 32px 0; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface); }
+.proof-model-flush { padding-bottom: 0; }
+.receipt-panel-gap { margin-top: 32px; }
+.receipt-label-tight { margin-top: 18px; margin-bottom: 0; }
+.proof-block-rule { margin-top: 32px; border-top: 1px solid var(--hairline); padding-top: 32px; }
+.pilot-grid-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 32px 0; }
+.pilot-stack-1 { top: 96px; transform: scale(0.97); }
+.pilot-stack-2 { top: 168px; transform: scale(0.98); }
+.pilot-stack-3 { top: 240px; transform: scale(0.99); }
+.pilot-stack-4 { top: 312px; }
+.diagram-scroll-box { border: 1px solid var(--hairline); border-radius: 8px; padding: 20px; background: var(--surface); margin-top: 24px; }
+.diagram-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.callout-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.connector-callout { margin-top: 24px; border: 1px solid var(--hairline); border-radius: 8px; padding: 24px; background: var(--surface); }
+.diagram-svg { width: 100%; height: auto; display: block; }
+.status-band-tall { padding: 96px 0; }
+.closing-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+/* Moved from the inline <style> block on simplify/index.html (audit fix E5). */
+.block p { max-width: 780px; }
+.architecture-note p { max-width: 780px; }

@@ -137,6 +137,8 @@
   .page svg [stroke="#52616a"] { stroke: #52616a; }
   .page svg [stroke="#17714f"] { stroke: #17714f; }
   .page svg [stroke="#2b6cb0"] { stroke: #2b6cb0; }
+  /* Audit fix E5: was an inline style on the architecture diagram wrapper. */
+  .print-frame { border: 1pt solid #d8dcd8; border-radius: 6pt; overflow: hidden; background: #ffffff; margin: 12pt 0; padding: 8pt; }
 </style>
 <!-- No analytics on the print page (audit fix E4). -->
 </head>
@@ -198,7 +200,7 @@
 <div class="page">
   <div class="kicker">SEC. 05 &mdash; Architecture</div>
   <h2>How the pieces connect.</h2>
-  <div style="border: 1pt solid #d8dcd8; border-radius: 6pt; overflow: hidden; background: #ffffff; margin: 12pt 0; padding: 8pt;">
+  <div class="print-frame">
 <svg viewBox="-90 0 2100 900" role="img" aria-label="Enoch system architecture diagram" id="diagram">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

@@ -378,7 +378,7 @@
   </head>
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
-    <nav class="site-nav anim" style="--d:0s" aria-label="Primary navigation">
+    <nav class="site-nav anim anim-delay-0" aria-label="Primary navigation">
       <div class="container nav-inner">
         <a class="wordmark" href="#top" aria-label="Enoch, back to page start">
           <span class="name">ENOCH</span>
@@ -407,11 +407,11 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="kicker anim" style="--d:0s"><a href="#definitions" style="color:inherit">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
-              <h1 id="hero-title" class="anim" style="--d:0s">Tamper-evident records for regulated enterprises</h1>
-              <p class="lede anim" style="--d:0.1s">Enoch runs as a private Hedera instance inside the customer's own environment, bridged to the public mainnet. Record contents stay in systems the customer controls, whether local or in the cloud; only cryptographic proofs cross to the public ledger. Any later change to a record is detectable, by anyone, without asking Enoch.</p>
-              <p class="brand-story anim" style="--d:0.15s">Named for Enoch, the ancient scribe and keeper of records.</p>
-              <div class="hero-actions anim" style="--d:0.15s">
+              <p class="kicker anim anim-delay-0"><a class="link-inherit" href="#definitions">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
+              <h1 id="hero-title" class="anim anim-delay-0">Tamper-evident records for regulated enterprises</h1>
+              <p class="lede anim anim-delay-1">Enoch runs as a private Hedera instance inside the customer's own environment, bridged to the public mainnet. Record contents stay in systems the customer controls, whether local or in the cloud; only cryptographic proofs cross to the public ledger. Any later change to a record is detectable, by anyone, without asking Enoch.</p>
+              <p class="brand-story anim anim-delay-15">Named for Enoch, the ancient scribe and keeper of records.</p>
+              <div class="hero-actions anim anim-delay-15">
                 <a class="button primary" href="/pilot/">Apply for a pilot
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -430,7 +430,7 @@
                 <p class="receipt-label">SHA-256 DIGEST OF RECORD</p>
                 <p class="hash" aria-label="SHA-256 digest: 01ae732d 5bf4476f 8159d2a0 2e23c58a 6f33044d 0dae2d0b d8a605c0 57187284"><span class="grp">01ae732d</span><span class="sep"> </span><span class="grp">5bf4476f</span><span class="sep"> </span><span class="grp">8159d2a0</span><span class="sep"> </span><span class="grp">2e23c58a</span><span class="sep"> </span><span class="grp">6f33044d</span><span class="sep"> </span><span class="grp">0dae2d0b</span><span class="sep"> </span><span class="grp">d8a605c0</span><span class="sep"> </span><span class="grp">57187284</span></p>
                 <p class="receipt-label">CANONICAL RECORD ENVELOPE</p>
-                <p class="hash" style="font-size: 13px;">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
+                <p class="hash hash-small">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
                 <dl class="receipt-fields">
                   <div class="receipt-row"><dt>algorithm</dt><dd>SHA-256</dd></div>
                   <div class="receipt-row"><dt>network</dt><dd>Hedera mainnet · HCS</dd></div>
@@ -495,7 +495,7 @@
           <div class="section-head"><span class="section-index">02</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">System architecture</p></div>
           <h2 id="arch-title">How the pieces connect</h2>
           <p class="section-intro">Connectors feed the private Hedera instance through bridge modules. The attestation service batches proofs to the public ledger. Anyone verifies independently. The published list of source types is not ready yet: eight source types are planned, and the list will be published here when it is final, with the bridge module for each one. No source type is named here until that list exists.</p>
-          <div class="arch-diagram diagram-scroll" id="diagram-scroll" style="margin: 32px 0; border: 1px solid var(--hairline); border-radius: 8px; background: var(--surface);">
+          <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll">
             <svg viewBox="-90 0 2100 900" role="img" aria-label="Enoch system architecture diagram" id="diagram">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -734,7 +734,7 @@
         </div>
       </section>
 
-      <section class="section sheet" id="proof-model" aria-labelledby="proof-model-title" style="padding-bottom:0">
+      <section class="section sheet proof-model-flush" id="proof-model" aria-labelledby="proof-model-title">
         <div class="container">
           <div class="section-head"><span class="section-index">04</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">Trust and proof model</p></div>
           <h2 id="proof-model-title">What the proof establishes</h2>
@@ -767,7 +767,7 @@
               <p class="verifier-note">This is the whole verification idea, at envelope scale: recompute the hash, compare it to the anchored digest. A match proves the record is unchanged since anchoring. Any edit, even one character, produces a different digest.</p>
             </div>
           </div>
-          <div class="receipt-panel" style="margin-top: 32px;" aria-label="Verification result">
+          <div class="receipt-panel receipt-panel-gap" aria-label="Verification result">
             <div class="receipt-head">
               <span>VERIFICATION RECEIPT &middot; LIVE ANCHOR</span>
               <span class="verified">LIVE VERIFICATION</span>
@@ -775,7 +775,7 @@
             <div class="receipt-body">
               <p class="receipt-notice">LIVE ANCHOR. The SHA-256 digest below is real and recomputes in your browser. It is anchored on Hedera mainnet, topic <a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a>, message sequence 1. Check the live record on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>, or see <a href="/verify/">how verification works</a>.</p>
               <p class="receipt-label">CANONICAL RECORD ENVELOPE</p>
-              <p class="hash" style="font-size: 13px;">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
+              <p class="hash hash-small">record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z</p>
               <dl class="receipt-fields">
                 <div class="receipt-row"><dt>digest</dt><dd>01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284</dd></div>
                 <div class="receipt-row"><dt>network</dt><dd>Hedera mainnet &middot; HCS</dd></div>
@@ -786,10 +786,10 @@
                 <div class="receipt-row"><dt>spec</dt><dd>canonicalization spec 1.1</dd></div>
                 <div class="receipt-row"><dt>status</dt><dd class="match">hash match, live anchor</dd></div>
               </dl>
-              <p class="receipt-label" style="margin-top: 18px; margin-bottom: 0;"><a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">View the anchored message on HashScan</a></p>
+              <p class="receipt-label receipt-label-tight"><a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">View the anchored message on HashScan</a></p>
             </div>
           </div>
-          <div class="proof-block" style="margin-top: 32px; border-top: 1px solid var(--hairline); padding-top: 32px;">
+          <div class="proof-block proof-block-rule">
             <h3>Yes, Hedera has a cryptocurrency. Here is what that means for you.</h3>
             <p>Hedera is a public blockchain network. Its native cryptocurrency is called HBAR, and it pays the network fee for each transaction. Every fingerprint Enoch anchors costs a fraction of a cent in HBAR.</p>
             <p><strong>You never need to buy, hold, or manage cryptocurrency.</strong> During the pilot, The Good Code Company covers all network fees. If you continue after the pilot, your agreement will state plainly who pays and how much. There is no wallet to manage, no exchange account to open, no tokens to think about.</p>
@@ -825,7 +825,7 @@
           <div class="section-head"><span class="section-index">06</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">Pilot program</p></div>
           <h2 id="pilot-title">What a pilot looks like</h2>
           <p class="section-intro">A 4 to 8 week setup followed by a 3 to 12 month pilot (depending on company size), covering one record type. Scope, duration, and cost agreed in writing before anything starts.</p>
-          <div class="pilot-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 32px 0;">
+          <div class="pilot-grid pilot-grid-three">
             <article class="edition">
               <h3>Duration and scope</h3>
               <p>A pilot starts with a 4 to 8 week setup period, followed by a 3 to 12 month pilot run (depending on company size), covering one record type, the one that causes the most audit pain.</p>
@@ -840,30 +840,30 @@
             </article>
           </div>
           <div class="pilot-stack">
-            <article class="pilot-card" style="top: 96px; transform: scale(0.97);">
+            <article class="pilot-card pilot-stack-1">
               <span class="p-phase">Phase 01 · Weeks 1-8</span>
               <h3>Setup</h3>
               <p>We install Enoch, build connectors.</p>
             </article>
-            <article class="pilot-card" style="top: 168px; transform: scale(0.98);">
+            <article class="pilot-card pilot-stack-2">
               <span class="p-phase">Phase 02 · Months 3-12</span>
               <h3>Pilot run</h3>
               <p>Records flow, proofs anchor daily.</p>
             </article>
-            <article class="pilot-card" style="top: 240px; transform: scale(0.99);">
+            <article class="pilot-card pilot-stack-3">
               <span class="p-phase">Phase 03 · End of pilot</span>
               <h3>Review</h3>
               <p>Verify together, decide next steps.</p>
             </article>
-            <article class="pilot-card" style="top: 312px;">
+            <article class="pilot-card pilot-stack-4">
               <span class="p-phase">Phase 04</span>
               <h3>Decision</h3>
               <p>You keep your records, keys, and data. Anchored fingerprints stay verifiable as long as the public ledger exists and a mirror node retains the message. No lock-in.</p>
             </article>
           </div>
-          <div class="diagram-scroll" id="connector-scroll" style="border: 1px solid var(--hairline); border-radius: 8px; padding: 20px; background: var(--surface); margin-top: 24px;">
-              <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px;">How connectors get built</p>
-              <svg viewBox="0 0 1000 280" role="img" aria-label="How a connector gets built" style="width:100%;height:auto;display:block">
+          <div class="diagram-scroll diagram-scroll-box" id="connector-scroll">
+              <p class="diagram-label">How connectors get built</p>
+              <svg class="diagram-svg" viewBox="0 0 1000 280" role="img" aria-label="How a connector gets built">
   <defs>
     <marker id="int-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#52616a" stroke-width="1.5"/>
@@ -904,7 +904,7 @@
 
             </div>
           <div class="diagram-tools"><button type="button" class="diagram-zoom" aria-controls="connector-scroll" aria-expanded="false">Zoom in</button><p class="diagram-note">Scroll sideways to read the diagram on a phone. Zoom in to enlarge it.</p></div>
-          <p class="fig-note" style="margin-top: 16px;">FIG. 03 &middot; Pilot structure. Smaller diagrams, same information.</p>
+          <p class="fig-note fig-note-tight">FIG. 03 &middot; Pilot structure. Smaller diagrams, same information.</p>
         </div>
       </section>
 <section class="section" id="editions" aria-labelledby="editions-title">
@@ -991,7 +991,7 @@
         </div>
       </section>
 
-      <section class="section status-band sheet" id="status" aria-labelledby="status-title" style="padding:96px 0">
+      <section class="section status-band sheet status-band-tall" id="status" aria-labelledby="status-title">
         <div class="container">
           <div class="section-head"><span class="section-index">10</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">System status</p></div>
           <h2 id="status-title">Enoch is in development</h2>
@@ -1100,24 +1100,24 @@
       <section class="closing" aria-labelledby="closing-title">
         <div class="container closing-inner">
           <div>
-            <div class="section-head"><span class="section-index">14</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label" style="color:var(--on-dark-muted)">Build trust into the record</p></div>
+            <div class="section-head"><span class="section-index">14</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label section-label-dim">Build trust into the record</p></div>
             <h2 id="closing-title">Make your audit trail independently verifiable</h2>
             <p>Enoch is in development. We are discussing pilot requirements with regulated teams that can define a specific record-integrity problem.</p>
           </div>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <div class="closing-actions">
           <a class="button primary" href="/pilot/">Apply for a pilot
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <div class="kit-signup" style="margin-top: 16px;">
-            <p style="font-size: 14px; color: var(--muted); margin-bottom: 8px;">Or, <a href="/pricing/">see pricing</a>, <a href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">discuss a pilot by email</a>, or subscribe for updates.</p>
+          <div class="kit-signup kit-signup-gap">
+            <p class="kit-intro">Or, <a href="/pricing/">see pricing</a>, <a href="mailto:enoch@goodcode.ca?subject=Enoch%20pilot%20discussion">discuss a pilot by email</a>, or subscribe for updates.</p>
             <form class="kit-custom-form" novalidate>
               <label class="visually-hidden" for="kit-email-en">Email address</label>
-              <input id="kit-email-en" type="email" name="email_address" placeholder="email address" required autocomplete="email"
-                style="border: 1px solid var(--line-dark-strong); background: transparent; color: var(--on-dark);" />
+              <input class="kit-input-dark" id="kit-email-en" type="email" name="email_address" placeholder="email address" required autocomplete="email"
+                />
               <button type="submit" class="button secondary"><span class="btn-text">Sign up</span></button>
             </form>
             <p class="kit-feedback" role="status" aria-live="polite"></p>
-            <p class="kit-privacy" style="font-size: 13px; color: var(--muted); margin-top: 8px;">Your address goes to Kit, our email provider, for Enoch updates only. See our <a href="/privacy/">Privacy Policy</a>. Prefer email? Write to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>.</p>
+            <p class="kit-privacy kit-privacy-note">Your address goes to Kit, our email provider, for Enoch updates only. See our <a href="/privacy/">Privacy Policy</a>. Prefer email? Write to <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>.</p>
           </div>
           </div>
         </div>
@@ -1126,7 +1126,7 @@
 
     <footer>
       <div class="container footer-inner">
-        <span>© <span id="year">2026</span> Enoch, a <a href="#definitions">Web 4.0 Contrivance</a> engineered by <a href="https://goodcode.ca" style="color:inherit">The Good Code Company</a>.</span>
+        <span>© <span id="year">2026</span> Enoch, a <a href="#definitions">Web 4.0 Contrivance</a> engineered by <a class="link-inherit" href="https://goodcode.ca">The Good Code Company</a>.</span>
         <span class="mono">43.6532° N · 79.3832° W · TORONTO</span>
         <a href="mailto:enoch@goodcode.ca">enoch@goodcode.ca</a>
       </div>
@@ -1140,147 +1140,7 @@
         <button type="button" class="cookie-settings" id="cookie-settings">Cookie settings</button>
       </div>
     </footer>
-  <script>
-(function () {
-  'use strict';
-
-  /* =====================================================================
-     SPEED CONFIG: seconds per traversal for EVERY moving interaction.
-     Tune each independently to match real-world read/write frequency.
-     Set any value to 0 to freeze that flow (static line, no particles).
-     ===================================================================== */
-  var SPEEDS = {
-    // Sources <-> bridge modules (bidirectional). One speed per source.
-    staff:            1.3,
-    associates:       1.55,
-    management:       2.1,
-    stakeholders:     1.45,
-    internalSystems:  0.85,
-    externalSystems:  1.15,
-    documentation:    1.8,
-    devices:          0.7,
-    // Core pipeline (left to right)
-    bridgeToClass:    0.55,
-    classToHedera:    0.45,
-    hederaToAttest:   0.65,
-    attestToPublic:   0.9,
-    // Verify return path
-    verifyQuery:      0.75,
-    verifyReturn:     1.1,
-    // Outbound APIs
-    apiAudit:         1.0,
-    apiQuery:         0.55,
-    apiReports:       1.3,
-    // Module library satellite pulse
-    libraryPulse:     2.5
-  };
-
-  // Expose for console tuning: e.g. SPEEDS.devices = 0.8
-  window.ENOCH_SPEEDS = SPEEDS;
-
-  var svg = document.getElementById('diagram');
-  var layer = document.getElementById('particles');
-  var NS = 'http://www.w3.org/2000/svg';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
-
-  var css = getComputedStyle(document.documentElement);
-  function varColor(name, fallback) {
-    var v = css.getPropertyValue(name).trim();
-    return v || fallback;
-  }
-  var C = {
-    ink:    varColor('--ink', '#121a1e'),
-    muted:  varColor('--muted', '#52616a'),
-    verify: varColor('--verify', '#17714f'),
-    accent: varColor('--accent', '#2b6cb0')
-  };
-
-  // Source node anchor points: [x1, yCenter] -> bridge hub [x2, y2]
-  var SOURCES = [
-    { key: 'staff',           x1: 240, y1: 148, x2: 340, y2: 400 },
-    { key: 'associates',      x1: 240, y1: 236, x2: 340, y2: 420 },
-    { key: 'management',      x1: 240, y1: 324, x2: 340, y2: 440 },
-    { key: 'stakeholders',    x1: 240, y1: 412, x2: 340, y2: 460 },
-    { key: 'internalSystems', x1: 240, y1: 500, x2: 340, y2: 480 },
-    { key: 'externalSystems', x1: 240, y1: 588, x2: 340, y2: 500 },
-    { key: 'documentation',   x1: 240, y1: 676, x2: 340, y2: 520 },
-    { key: 'devices',         x1: 240, y1: 764, x2: 340, y2: 540 }
-  ];
-
-  var particles = [];
-
-  function addParticle(x1, y1, x2, y2, duration, color, r, reverse) {
-    if (!duration || duration <= 0) return;
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('r', r || 4);
-    c.setAttribute('fill', color);
-    c.setAttribute('class', 'particle');
-    layer.appendChild(c);
-    particles.push({
-      el: c, x1: x1, y1: y1, x2: x2, y2: y2,
-      dur: duration * 1000,
-      t: Math.random(),            // stagger start
-      dir: reverse ? -1 : 1
-    });
-  }
-
-  // --- Sources: bidirectional (outbound fast-ish, inbound return) ---
-  SOURCES.forEach(function (s) {
-    var d = SPEEDS[s.key];
-    // outbound: source -> bridge
-    addParticle(s.x1, s.y1, s.x2, s.y2, d, C.ink, 4, false);
-    addParticle(s.x1, s.y1, s.x2, s.y2, d * 1.35, C.ink, 3, false);
-    // inbound: bridge -> source (receive path)
-    addParticle(s.x2, s.y2, s.x1, s.y1, d * 1.6, C.muted, 3, false);
-  });
-
-  // --- Core pipeline ---
-  addParticle(560, 450, 660, 450, SPEEDS.bridgeToClass, C.ink, 4);
-  addParticle(880, 450, 980, 450, SPEEDS.classToHedera, C.ink, 4);
-  addParticle(1240, 450, 1340, 450, SPEEDS.hederaToAttest, C.ink, 4);
-  addParticle(1240, 450, 1340, 450, SPEEDS.hederaToAttest * 1.4, C.ink, 3);
-  addParticle(1560, 450, 1660, 450, SPEEDS.attestToPublic, C.verify, 5);
-  addParticle(1560, 450, 1660, 450, SPEEDS.attestToPublic * 1.5, C.verify, 3);
-
-  // --- Verify path: ledger -> verifier (query), verifier -> ledger edge (return) ---
-  addParticle(1770, 540, 1770, 640, SPEEDS.verifyQuery, C.verify, 4);
-  // return arc approximated as two segments
-  addParticle(1660, 705, 1560, 705, SPEEDS.verifyReturn, C.verify, 3);
-  addParticle(1560, 705, 1560, 480, SPEEDS.verifyReturn, C.verify, 3);
-
-  // --- APIs ---
-  addParticle(1040, 600, 1040, 660, SPEEDS.apiAudit, C.muted, 3);
-  addParticle(1110, 600, 1180, 660, SPEEDS.apiQuery, C.muted, 3);
-  addParticle(1180, 600, 1320, 660, SPEEDS.apiReports, C.muted, 3);
-
-  // --- Module library pulse (satellite shimmer) ---
-  // Represented as a slow particle along the library->bridge connector
-  addParticle(450, 230, 450, 330, SPEEDS.libraryPulse, C.muted, 3);
-
-  var last = performance.now();
-  function frame(now) {
-    var dt = (now - last) / 1000;
-    last = now;
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      // re-read speed live so console tuning takes effect
-      p.t += (dt * 1000) / (p.dur) * p.dir;
-      if (p.t > 1) p.t -= 1;
-      if (p.t < 0) p.t += 1;
-      var x = p.x1 + (p.x2 - p.x1) * p.t;
-      var y = p.y1 + (p.y2 - p.y1) * p.t;
-      p.el.setAttribute('cx', x.toFixed(1));
-      p.el.setAttribute('cy', y.toFixed(1));
-      // fade near endpoints for soft handoff
-      var fade = Math.min(1, Math.min(p.t, 1 - p.t) * 6);
-      p.el.setAttribute('opacity', Math.max(0.15, fade).toFixed(2));
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
+  <script src="/assets/diagram.js"></script>
 
 
     <script src="/assets/enoch.js" defer></script>
