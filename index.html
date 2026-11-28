@@ -439,7 +439,7 @@
                   <div class="receipt-row"><dt>consensus timestamp</dt><dd>2026-11-27T06:51:50.008500013Z</dd></div>
                   <div class="receipt-row"><dt>mirror node</dt><dd>mainnet-public.mirrornode.hedera.com</dd></div>
                   <div class="receipt-row"><dt>spec</dt><dd>canonicalization spec 1.1</dd></div>
-                  <div class="receipt-row"><dt>signer</dt><dd>customer-held key</dd></div>
+                  <div class="receipt-row"><dt>signer</dt><dd>operator's key</dd></div>
                   <div class="receipt-row"><dt>status</dt><dd class="match">hash match, live anchor</dd></div>
                 </dl>
                 <div class="receipt-flow" aria-hidden="true">
@@ -713,7 +713,7 @@
               </div>
               <h3>Anchor</h3>
               <p>A bridge microservice submits a SHA-256 hash from the private instance to the public mainnet, signed with the customer's key. Hedera Consensus Service assigns a network consensus timestamp. The hash and the envelope cross from private to public: the envelope carries the record ID, the event type, the filename, and the capture timestamp. Record contents and personal data stay on the private side and are not submitted.</p>
-              <p class="block-receipt">digest <b>01ae732d…57187284</b> · signed by customer key · contents never leave customer systems</p>
+              <p class="block-receipt">digest <b>01ae732d…57187284</b> · signed by operator key · contents never leave operator systems</p>
             </article>
 
             <article class="block sealed">
