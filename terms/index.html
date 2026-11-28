@@ -49,7 +49,7 @@
           "name": "What exactly goes on Hedera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A SHA-256 hash computed over a canonical package containing the record bytes and a metadata envelope with the record ID, event type, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. Document contents, filenames, and personal data stay on the private side and do not go on the ledger."
+            "text": "A SHA-256 hash computed over a canonical package containing the record bytes and a metadata envelope with the record ID, event type, filename, and capture timestamp. The bridge microservices submit that hash from the customer's private instance to the public mainnet. The envelope, including the filename, is published on the public ledger. Record contents and personal data stay on the private side and do not go on the ledger."
           }
         },
         {
@@ -265,7 +265,7 @@
           "name": "What metadata is visible on the public ledger?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each anchor includes the fingerprint, a timestamp, and the signer's public key identifier. No record contents, filenames, or descriptions are published. An observer can see that your firm anchored something at a given time, but cannot tell what it was."
+            "text": "Each anchor includes the fingerprint, a timestamp, the signer's public key identifier, and the envelope: the record ID, the event type, the filename, and the capture timestamp. No record contents or descriptions are published. An observer can see that your firm anchored something at a given time, and can see the filename, but cannot tell what the record contains."
           }
         },
         {
