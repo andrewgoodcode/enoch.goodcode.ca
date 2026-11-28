@@ -110,17 +110,17 @@ Reason for including the envelope: a verifier who has only the digest cannot rec
 
 Reason for including the domain: the ledger record names the product the record belongs to. The domain is not part of the hashed envelope, so it does not change the digest, and a verifier ignores it when recomputing the hash.
 
-Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The sample file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first real anchor, and is listed as open question 3 in section 9. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
+Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The sample file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first pilot anchor with real client data, and is listed as open question 3 in section 9. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
 
 What is NOT in the message: no Hedera account ID, no key, no secret, and no record content. Only the digest and the envelope are anchored. The record content itself stays with the record holder.
 
-Values to be filled in when the anchor is created (do not invent these now):
+Live values, from the first anchor created Nov 27, 2026:
 
-- Hedera topic ID: TO BE FILLED IN
-- Message sequence number: TO BE FILLED IN
-- Consensus timestamp: TO BE FILLED IN
-- Mirror node address: TO BE FILLED IN
-- HashScan record URL: TO BE FILLED IN
+- Hedera topic ID: 0.0.10969062
+- Message sequence number: 1
+- Consensus timestamp: 1795762310.008500013
+- Mirror node address: mainnet-public.mirrornode.hedera.com
+- HashScan record URL: https://hashscan.io/mainnet/topic/0.0.10969062
 
 ## 7. Versioning
 
@@ -157,11 +157,13 @@ The exact HCS message approved Nov 26, 2026 for the first anchor, with the domai
 {"spec":"1.1","digest":"01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284","envelope":"record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z","domain":"enoch.goodcode.ca"}
 ```
 
-This example is illustrative only. It is not a live anchor. There is no topic, sequence, consensus timestamp, or mirror node for it, and none is claimed here.
+This example is the live anchor. It was submitted Nov 27, 2026 to topic 0.0.10969062, message sequence 1, consensus timestamp 1795762310.008500013, transaction 0.0.8077235-1795762296-025153509, and is readable on the Hedera mirror node mainnet-public.mirrornode.hedera.com and at https://hashscan.io/mainnet/topic/0.0.10969062.
 
 ## 9. Open questions
 
-These are decisions this spec cannot make from the sample alone. Each one must be answered before the first real anchor, or before the pilot it affects starts, and the answer must be recorded as a new version of this spec or in the pilot agreement, not assumed.
+These are decisions this spec cannot make from the sample alone. Each one must be answered before the first pilot anchor with real client data, or before the pilot it affects starts, and the answer must be recorded as a new version of this spec or in the pilot agreement, not assumed.
+
+Note: the first anchor, created Nov 27, 2026, is the operator's own sample envelope, not pilot data with real client records. Questions 3 and 5 are not blocking for that sample anchor and remain open for the first pilot anchor with real client data.
 
 1. **Event names beyond document.captured.** Only `document.captured` is defined here. Which other events exist, for example a verification event, a contestation event, or an update event, and what are their exact names and meanings? The site mentions verification events and a contestation marker, but no event names for them are defined anywhere.
 2. **File content hash.** The `file` field carries a name only. Should it also carry a hash of the file contents, so that a changed file is detectable even if its name and capture time are unchanged? As written, this spec proves the envelope has not changed, not that the file contents have not changed. If a content hash is added, its format and its place in the envelope must be defined before the first anchor.
