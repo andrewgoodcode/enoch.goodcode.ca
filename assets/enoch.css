@@ -859,6 +859,8 @@ p.kit-feedback {
       .definitions dd { margin: 0; color: var(--muted); max-width: 780px; }
       /* Audit fix B20/B2: footer legal links. */
       .footer-links { display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 0 0 24px; font-size: 13px; }
+      .footer-note { padding: 0 0 24px; font-size: 13px; color: var(--on-dark-muted); }
+      .footer-note p { margin: 0; }
       .footer-links a { color: var(--on-dark-muted); padding: 8px 0; }
       .footer-links .cookie-settings { color: var(--on-dark-muted); text-decoration: underline; }
       /* Simplify page diagram (shared here so both pages use one stylesheet). */
