@@ -2,7 +2,7 @@
 
 APPROVED Nov 26, 2026, word for word, by Andrew St. Bernard, with three cross-reference fixes: "section 8" changed to "section 9" in section 3.3 (open questions 1 and 2) and section 6 (open question 3). A lawyer or a Hedera-savvy reviewer should check it before the first real anchor is submitted. This document defines how a record is turned into the exact bytes that are hashed and anchored. It does not claim anything about what Enoch proves beyond what this spec itself defines.
 
-Approval record, Nov 26, 2026: first anchor is the sample envelope EN-2026-0001 from section 8. Mirror node: mainnet-public.mirrornode.hedera.com. record_id assignment: The Good Code Company assigns sequence numbers in order per year, starting with EN-2026-0001. Known limit, accepted for the sample: the spec proves the envelope has not changed, not that the file contents have not changed, because the file field carries a name only, no content hash. That must be revisited before the first pilot anchor with real client data.
+Approval record, Nov 26, 2026: first anchor is the live anchor EN-2026-0001 from section 8. Mirror node: mainnet-public.mirrornode.hedera.com. record_id assignment: The Good Code Company assigns sequence numbers in order per year, starting with EN-2026-0001. Known limit, accepted for the live anchor: the spec proves the envelope has not changed, not that the file contents have not changed, because the file field carries a name only, no content hash. That must be revisited before the first pilot anchor with real client data.
 
 Version 1.1, approved Nov 26, 2026: the HCS message gains a fourth item, `domain`, carrying `enoch.goodcode.ca`, so the ledger record names the product it belongs to. The domain sits outside the hashed envelope, so the envelope bytes and the digest are unchanged and the sample digest still verifies exactly. The exact message approved for the first anchor is in section 8. No personal information appears in the message: no name, no email, no account ID, no key material.
 
@@ -18,7 +18,7 @@ What this spec does not do: it does not define what a record means, it does not 
 
 ## 2. Scope
 
-This spec covers one record type: a document capture event, as in the sample in section 7. The pilot terms allow one record type per pilot, with 4 to 8 weeks setup and 3 to 12 months pilot. No other record type is defined here. Do not use this spec for a different record type until that type is added as a new version under section 6.
+This spec covers one record type: a document capture event, as in the live anchor in section 7. The pilot terms allow one record type per pilot, with 4 to 8 weeks setup and 3 to 12 months pilot. No other record type is defined here. Do not use this spec for a different record type until that type is added as a new version under section 6.
 
 ## 3. The canonical record envelope
 
@@ -87,7 +87,7 @@ A third party with the record and this spec follows these steps:
 3. Compare the result, as 64 lowercase hex characters, with the digest in the anchored message.
 4. If they match exactly, the envelope is the one that was anchored. If they differ by even one character, the envelope is not the one that was anchored, or it was built with different rules.
 
-Shell, using the sample from section 7:
+Shell, using the live anchor from section 7:
 
 ```
 printf 'record_id=EN-2026-0001;event=document.captured;file=engagement-letter.pdf;captured_at=2026-10-15T21:42:18Z' | sha256sum
@@ -110,7 +110,7 @@ Reason for including the envelope: a verifier who has only the digest cannot rec
 
 Reason for including the domain: the ledger record names the product the record belongs to. The domain is not part of the hashed envelope, so it does not change the digest, and a verifier ignores it when recomputing the hash.
 
-Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The sample file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first pilot anchor with real client data, and is listed as open question 3 in section 9. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
+Note on privacy: the envelope is published on a public ledger as part of the message, so the file name and the capture time in it become public. The live anchor's file name is not sensitive, but a pilot file name could be. Whether file names may appear on a public ledger must be settled in the pilot agreement before the first pilot anchor with real client data, and is listed as open question 3 in section 9. If a pilot cannot publish file names, the message format must change before that pilot anchors anything, and that change requires a new spec version.
 
 What is NOT in the message: no Hedera account ID, no key, no secret, and no record content. Only the digest and the envelope are anchored. The record content itself stays with the record holder.
 
@@ -161,7 +161,7 @@ This example is the live anchor. It was submitted Nov 27, 2026 to topic 0.0.1096
 
 ## 9. Open questions
 
-These are decisions this spec cannot make from the sample alone. Each one must be answered before the first pilot anchor with real client data, or before the pilot it affects starts, and the answer must be recorded as a new version of this spec or in the pilot agreement, not assumed.
+These are decisions this spec cannot make from the live anchor alone. Each one must be answered before the first pilot anchor with real client data, or before the pilot it affects starts, and the answer must be recorded as a new version of this spec or in the pilot agreement, not assumed.
 
 Note: the first anchor, created Nov 27, 2026, is the operator's own sample envelope, not pilot data with real client records. Questions 3 and 5 are not blocking for that sample anchor and remain open for the first pilot anchor with real client data.
 
