@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#08111a" />
-    <meta name="description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development, designed around a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, and independent verification." />
+    <meta name="description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development. One record is already anchored live on Hedera mainnet, topic 0.0.10969062. The planned deployment runs a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, and independent verification." />
     <link rel="canonical" href="https://enoch.goodcode.ca/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Enoch" />
     <meta property="og:title" content="Enoch | Tamper-evident records for regulated enterprises" />
-    <meta property="og:description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development, designed around a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, and independent verification." />
+    <meta property="og:description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development. One record is already anchored live on Hedera mainnet, topic 0.0.10969062. The planned deployment runs a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, and independent verification." />
     <meta property="og:url" content="https://enoch.goodcode.ca/" />
     <meta property="og:image" content="https://enoch.goodcode.ca/og-image.jpg" />
     <meta property="og:image:alt" content="Enoch: tamper-evident records for regulated enterprises" />
@@ -18,7 +18,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Enoch | Tamper-evident records for regulated enterprises" />
-    <meta name="twitter:description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development, designed around a private Hedera instance bridged to the public mainnet." />
+    <meta name="twitter:description" content="Enoch is Trust as a Service (TaaS): a tamper-evident records system in development. One record is already anchored live on Hedera mainnet, topic 0.0.10969062. The planned deployment runs a private Hedera instance bridged to the public mainnet." />
     <meta name="twitter:image" content="https://enoch.goodcode.ca/og-image.jpg" />
     <script type="application/ld+json">
     {
@@ -27,7 +27,7 @@
       "name": "Enoch",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Trust as a Service (TaaS): tamper-evident records system in development, designed around a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, independent verification.",
+      "description": "Trust as a Service (TaaS): tamper-evident records system in development. One record is already anchored live on Hedera mainnet, topic 0.0.10969062. The planned deployment runs a private Hedera instance bridged to the public mainnet. Customer-held keys, private data, public proof, independent verification.",
       "url": "https://enoch.goodcode.ca/",
       "author": {
         "@type": "Organization",
@@ -165,7 +165,7 @@
           "name": "What does an Enoch deployment consist of?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The same components in both editions: a private Hedera instance running in the customer's environment, modular microservices that bridge it to the public mainnet and connect the customer's existing systems to their private network, and a verification dashboard. Where the customer wants onsite server nodes for the private network, the hardware can be included. It connects to existing systems rather than replacing them. What differs is who does the work: on the Enterprise Version the Enoch team sets up, integrates, and manages it; on the Community Version the customer's own team does."
+            "text": "The same components in both editions: a private Hedera instance planned to run in the customer's environment, modular microservices that bridge it to the public mainnet and connect the customer's existing systems to their private network, and a verification dashboard. Where the customer wants onsite server nodes for the private network, the hardware can be included. It connects to existing systems rather than replacing them. What differs is who does the work: on the Enterprise Version the Enoch team sets up, integrates, and manages it; on the Community Version the customer's own team does."
           }
         },
         {
@@ -409,7 +409,7 @@
             <div class="hero-copy">
               <p class="kicker anim anim-delay-0"><a class="link-inherit" href="#definitions">TRUST AS A SERVICE (TaaS)</a> <b>/</b> IN DEVELOPMENT</p>
               <h1 id="hero-title" class="anim anim-delay-0">Tamper-evident records for regulated enterprises</h1>
-              <p class="lede anim anim-delay-1">Enoch runs as a private Hedera instance inside the customer's own environment, bridged to the public mainnet. Record contents stay in systems the customer controls, whether local or in the cloud; only cryptographic proofs cross to the public ledger. Any later change to a record is detectable, by anyone, without asking Enoch.</p>
+              <p class="lede anim anim-delay-1">Enoch is a tamper-evident records system in development. One record is already anchored live on Hedera mainnet, topic 0.0.10969062. The planned deployment runs as a private Hedera instance inside the customer's own environment, bridged to the public mainnet. Record contents stay in systems the customer controls, whether local or in the cloud; only cryptographic proofs cross to the public ledger. Any later change to a record is detectable, by anyone, without asking Enoch.</p>
               <p class="brand-story anim anim-delay-15">Named for Enoch, the ancient scribe and keeper of records.</p>
               <div class="hero-actions anim anim-delay-15">
                 <a class="button primary" href="/pilot/">Apply for a pilot
@@ -494,7 +494,7 @@
         <div class="container">
           <div class="section-head"><span class="section-index">02</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">System architecture</p></div>
           <h2 id="arch-title">How the pieces connect</h2>
-          <p class="section-intro">Connectors feed the private Hedera instance through bridge modules. The attestation service batches proofs to the public ledger. Anyone verifies independently. The published list of source types is not ready yet: eight source types are planned, and the list will be published here when it is final, with the bridge module for each one. No source type is named here until that list exists.</p>
+          <p class="section-intro">In the planned deployment, connectors feed the private Hedera instance through bridge modules. The attestation service batches proofs to the public ledger. Anyone verifies independently. The published list of source types is not ready yet: eight source types are planned, and the list will be published here when it is final, with the bridge module for each one. No source type is named here until that list exists.</p>
           <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll">
             <svg viewBox="-90 0 2100 900" role="img" aria-label="Enoch system architecture diagram" id="diagram">
   <defs>
@@ -693,7 +693,7 @@
         <div class="container">
           <div class="section-head"><span class="section-index">03</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">How it works</p></div>
           <h2 id="how-title">From operational record to verifiable evidence</h2>
-          <p class="section-intro">Enoch is a system, not a single application: a private Hedera instance, modular microservices that bridge it to the public mainnet and connect it to the customer's existing systems, and a verification dashboard that is not built yet. It does not replace the system of record. See <a href="#definitions">Definitions</a> for what each part means.</p>
+          <p class="section-intro">Enoch is a system, not a single application: in the planned deployment, a private Hedera instance, modular microservices that bridge it to the public mainnet and connect it to the customer's existing systems, and a verification dashboard that is not built yet. It does not replace the system of record. See <a href="#definitions">Definitions</a> for what each part means.</p>
 
           <div class="ledger">
             <article class="block">
@@ -702,7 +702,7 @@
                 <span class="meta">INPUT: RECORD BYTES + METADATA ENVELOPE</span>
               </div>
               <h3>Capture</h3>
-              <p>Microservices connected to the customer's existing systems capture record bytes and a canonical metadata envelope containing the record ID, event type, and capture timestamp into the customer's private Hedera instance, inside their own environment. The customer decides which events are captured.</p>
+              <p>Microservices connected to the customer's existing systems capture record bytes and a canonical metadata envelope containing the record ID, event type, and capture timestamp into the private Hedera instance planned for the customer's own environment. The customer decides which events are captured.</p>
               <p class="block-receipt">envelope → record_id · event_type · capture_timestamp</p>
             </article>
 
@@ -1032,7 +1032,7 @@
             </section>
 
             <section class="faq-group" aria-labelledby="faq-implementation"><h3 id="faq-implementation"><span class="n">C</span> IMPLEMENTATION AND OPERATIONS</h3>
-              <details><summary>What does an Enoch deployment consist of?</summary><p>The same components in both editions: a private Hedera instance running in the customer's environment, modular microservices that bridge it to the public mainnet and connect the customer's existing systems to their private network, and a verification dashboard. Where the customer wants onsite server nodes for the private network, the hardware can be included. It connects to existing systems rather than replacing them. What differs is who does the work: on the Enterprise Version the Enoch team sets up, integrates, and manages it; on the Community Version the customer's own team does.</p></details>
+              <details><summary>What does an Enoch deployment consist of?</summary><p>The same components in both editions: a private Hedera instance planned to run in the customer's environment, modular microservices that bridge it to the public mainnet and connect the customer's existing systems to their private network, and a verification dashboard. Where the customer wants onsite server nodes for the private network, the hardware can be included. It connects to existing systems rather than replacing them. What differs is who does the work: on the Enterprise Version the Enoch team sets up, integrates, and manages it; on the Community Version the customer's own team does.</p></details>
               <details><summary>Which integrations are available?</summary><p>None have shipped. Integrations will be listed here only after they ship, not as roadmap promises.</p></details>
               <details><summary>How long will implementation take?</summary><p>Each deployment is customized: the bridge microservices and the connections to existing systems are fitted to the customer's environment. No firm implementation timeline is claimed before pilots produce evidence.</p></details>
               <details><summary>What happens during a Hedera outage?</summary><p>Events queue locally and anchor after recovery. The interval before anchoring is a real exposure window and will be documented in the system's operating guidance.</p></details>
