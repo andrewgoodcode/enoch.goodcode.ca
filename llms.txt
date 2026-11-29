@@ -14,6 +14,20 @@ built by The Good Code Company of Toronto.
 - Verification needs only the original record and a public Hedera mirror
   node. No Enoch software, account, or permission is required.
 
+## Live anchor
+
+One record is anchored live on Hedera mainnet, created Nov 27, 2026:
+
+- Topic: 0.0.10969062
+- Message sequence: 1
+- Consensus timestamp: 1795762310.008500013
+- Digest (SHA-256): 01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284
+- Mirror node: mainnet-public.mirrornode.hedera.com
+- HashScan: https://hashscan.io/mainnet/topic/0.0.10969062
+
+The anchored record is the operator's own sample envelope, not pilot data
+with real client records. The signer is the operator's key.
+
 ## Status
 
 Enoch is in development and has not launched. Pilot discussions are
