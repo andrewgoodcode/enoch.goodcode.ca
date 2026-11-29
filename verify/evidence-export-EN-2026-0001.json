@@ -1,0 +1,20 @@
+{
+  "record_id": "EN-2026-0001",
+  "event": "document.captured",
+  "file": "engagement-letter.pdf",
+  "captured_at": "2026-10-15T21:42:18Z",
+  "algorithm": "SHA-256",
+  "digest": "01ae732d5bf4476f8159d2a02e23c58a6f33044d0dae2d0bd8a605c057187284",
+  "canonicalization": "Enoch canonicalization specification, version 1.1",
+  "network": "Hedera mainnet",
+  "topic": "0.0.10969062",
+  "sequence": 1,
+  "consensus_timestamp": "1795762310.008500013",
+  "mirror_node": "mainnet-public.mirrornode.hedera.com",
+  "hashscan": "https://hashscan.io/mainnet/topic/0.0.10969062",
+  "domain": "enoch.goodcode.ca",
+  "payer": "0.0.8077235",
+  "transaction_id": "0.0.8077235-1795762296-025153509",
+  "running_hash": "e3DGqMqjSW7soBQR2XPY2mjfKvDEGtyX94bat7TwMl4ExWuCj/URjLgJ8qwExCNl",
+  "signer": "operator's key"
+}

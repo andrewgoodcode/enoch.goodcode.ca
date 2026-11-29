@@ -103,7 +103,7 @@
             </div>
           </div>
           <h2>What verification needs</h2>
-          <p>The first record, EN-2026-0001, is anchored on Hedera mainnet, topic <a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a>, message sequence 1, consensus timestamp 2026-11-27T06:51:50.008500013Z. For each anchored record, this page shows the original record string, the SHA-256 digest, the Hedera topic and message sequence number, the consensus timestamp, and a link to the live record on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>. The auditor recomputes the digest with standard tooling or this verifier, then checks the referenced message through the mirror node named below, which retains it. No Enoch account, permission, or service dependency is required.</p>
+          <p>The first record, EN-2026-0001, is anchored on Hedera mainnet, topic <a href="https://hashscan.io/mainnet/topic/0.0.10969062">0.0.10969062</a>, message sequence 1, consensus timestamp 2026-11-27T06:51:50.008500013Z. For each anchored record, this page shows the original record string, the SHA-256 digest, the Hedera topic and message sequence number, the consensus timestamp, and a link to the live record on <a href="https://hashscan.io/mainnet/topic/0.0.10969062">HashScan</a>. The auditor recomputes the digest with standard tooling or this verifier, then checks the referenced message through the mirror node named below, which retains it. No Enoch account, permission, or service dependency is required.</p>
           <h2>Evidence export</h2>
           <p>An evidence export carries the inputs and the receipt needed to reproduce the digest and locate its exact Hedera message. This is the evidence export for the first anchored record, EN-2026-0001. Every field below is the real value from the live anchor.</p>
           <pre class="code-sample">{
@@ -119,16 +119,17 @@
   "sequence": 1,
   "consensus_timestamp": "1795762310.008500013",
   "mirror_node": "mainnet-public.mirrornode.hedera.com",
-  "hashscan": "https://hashscan.io/mainnet/topic/0.0.10969062/messages",
+  "hashscan": "https://hashscan.io/mainnet/topic/0.0.10969062",
   "domain": "enoch.goodcode.ca",
   "payer": "0.0.8077235",
   "transaction_id": "0.0.8077235-1795762296-025153509",
   "running_hash": "e3DGqMqjSW7soBQR2XPY2mjfKvDEGtyX94bat7TwMl4ExWuCj/URjLgJ8qwExCNl",
   "signer": "operator's key"
 }</pre>
+          <p><a href="/verify/evidence-export-EN-2026-0001.json" download>Download the evidence export (JSON)</a></p>
           <p>How the digest is computed is defined by the <a href="/docs/canonicalization-spec.md">canonicalization specification, version 1.1</a>. A verifier recomputes the digest from the envelope above and compares it with the digest in the anchored message.</p>
           <h2>Mirror node</h2>
-          <p>Verification uses the public mirror node mainnet-public.mirrornode.hedera.com, which retains the referenced message. Check the message directly through the <a href="https://mainnet-public.mirrornode.hedera.com/api/v1/topics/0.0.10969062/messages">mirror node API</a> or on <a href="https://hashscan.io/mainnet/topic/0.0.10969062/messages">HashScan</a>. Verification does not depend on Enoch remaining available.</p>
+          <p>Verification uses the public mirror node mainnet-public.mirrornode.hedera.com, which retains the referenced message. Check the message directly through the <a href="https://mainnet-public.mirrornode.hedera.com/api/v1/topics/0.0.10969062/messages">mirror node API</a> or on <a href="https://hashscan.io/mainnet/topic/0.0.10969062">HashScan</a>. Verification does not depend on Enoch remaining available.</p>
         </div>
       </section>
     </main>
