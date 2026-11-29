@@ -79,7 +79,7 @@ var FREE_EMAIL_DOMAINS = [
         /* Audit fix B9: the no-cors response is opaque, so this only means
            the request was sent. The message says so, it does not claim success. */
         form.style.display = 'none';
-        showFeedback('If that address is valid, check your email to confirm.', 'success');
+        showFeedback('Your request was sent. If the address is valid, a confirmation email follows.', 'success');
       }).catch(function() {
         submitBtn.disabled = false;
         submitBtn.classList.remove('loading');
