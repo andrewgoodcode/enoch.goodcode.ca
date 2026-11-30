@@ -16,5 +16,7 @@
   "payer": "0.0.8077235",
   "transaction_id": "0.0.8077235-1795762296-025153509",
   "running_hash": "e3DGqMqjSW7soBQR2XPY2mjfKvDEGtyX94bat7TwMl4ExWuCj/URjLgJ8qwExCNl",
-  "signer": "operator's key"
+  "signer": "operator's key",
+  "generated_at": "2026-11-29T02:35:21Z",
+  "export_format_version": "1.0"
 }
