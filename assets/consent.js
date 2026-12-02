@@ -1,10 +1,12 @@
 /* Enoch consent-first analytics (audit fix B4).
    Google Analytics (G-YP65H4WYTM) loads only after the visitor accepts.
-   Choice is stored in localStorage as enoch-cookie-consent: granted or denied.
-   No analytics request is made before consent. */
+   Choice and date are stored in localStorage (enoch-cookie-consent and
+   enoch-consent-date). A choice expires after 12 months, by calendar date,
+   and the banner shows again. No analytics request is made before consent. */
 (function () {
   'use strict';
   var KEY = 'enoch-cookie-consent';
+  var DATE_KEY = 'enoch-consent-date';
   var GA_ID = 'G-YP65H4WYTM';
   var loaded = false;
   window.dataLayer = window.dataLayer || [];
@@ -28,17 +30,45 @@
     var b = document.getElementById('consent-banner');
     if (b) b.hidden = true;
   }
-  function stored() {
-    try { return window.localStorage.getItem(KEY); } catch (e) { return null; }
+  function storedChoice() {
+    try {
+      var value = window.localStorage.getItem(KEY);
+      if (!value) return null;
+      var date = window.localStorage.getItem(DATE_KEY);
+      if (!date) {
+        /* Choice stored before dates were recorded: stamp today, keep it. */
+        window.localStorage.setItem(DATE_KEY, new Date().toISOString().slice(0, 10));
+        return value;
+      }
+      var stored = Date.parse(date);
+      if (isNaN(stored) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        window.localStorage.removeItem(KEY);
+        window.localStorage.removeItem(DATE_KEY);
+        return null;
+      }
+      /* 12 months, by calendar date: a choice dated 12 months ago today is
+         still valid through today; one dated earlier has expired. */
+      var cutoff = new Date();
+      cutoff.setFullYear(cutoff.getFullYear() - 1);
+      if (date < cutoff.toISOString().slice(0, 10)) {
+        window.localStorage.removeItem(KEY);
+        window.localStorage.removeItem(DATE_KEY);
+        return null;
+      }
+      return value;
+    } catch (e) { return null; }
   }
-  function store(v) {
-    try { window.localStorage.setItem(KEY, v); } catch (e) {}
+  function storeChoice(value) {
+    try {
+      window.localStorage.setItem(KEY, value);
+      window.localStorage.setItem(DATE_KEY, new Date().toISOString().slice(0, 10));
+    } catch (e) { /* storage unavailable, choice lasts for this visit only */ }
   }
   window.EnochConsent = {
-    accept: function () { store('granted'); hideBanner(); loadGA(); },
-    decline: function () { store('denied'); hideBanner(); },
+    accept: function () { storeChoice('granted'); hideBanner(); loadGA(); },
+    decline: function () { storeChoice('denied'); hideBanner(); },
     reset: function () {
-      try { window.localStorage.removeItem(KEY); } catch (e) {}
+      try { window.localStorage.removeItem(KEY); window.localStorage.removeItem(DATE_KEY); } catch (e) {}
       showBanner();
     }
   };
@@ -47,7 +77,7 @@
     if (acceptBtn) acceptBtn.addEventListener('click', window.EnochConsent.accept);
     var declineBtn = document.getElementById('consent-decline');
     if (declineBtn) declineBtn.addEventListener('click', window.EnochConsent.decline);
-    var choice = stored();
+    var choice = storedChoice();
     if (choice === 'granted') { hideBanner(); loadGA(); return; }
     if (choice === 'denied') { hideBanner(); return; }
     showBanner();
