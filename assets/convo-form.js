@@ -322,6 +322,8 @@
           if (target) {
             target.textContent = successMsg;
             target.classList.add('is-visible');
+            target.classList.add('is-success');
+            target.classList.remove('is-error');
             target.setAttribute('tabindex', '-1');
             target.focus();
           }
@@ -329,6 +331,8 @@
           if (target) {
             target.textContent = errorMsg;
             target.classList.add('is-visible');
+            target.classList.add('is-error');
+            target.classList.remove('is-success');
           }
         });
       });

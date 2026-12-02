@@ -958,6 +958,56 @@ p.kit-feedback {
 .convo-hint { color: var(--faint); font-size: 14px; margin: 0 0 12px; }
 .convo-error { color: var(--mismatch); font-weight: 600; margin: 10px 0 0; }
 .convo-error[hidden] { display: none; }
+
+/* Pilot confirmation: the success/error message is a panel, not a line
+   of text. It replaces the whole form on success, so it is the only
+   thing in view. Scoped to #pilot-confirmation so the verify page's
+   hash output (.verify-output) is untouched: this overrides its mono
+   13px voice and its word-break: break-all, both wrong for prose.
+   Green is the site's single "verified" colour, so the success panel
+   uses it; the error panel uses the same grammar in --mismatch so the
+   two can never be confused. */
+#pilot-confirmation { display: none; }
+#pilot-confirmation.is-visible {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  max-width: 560px;
+  margin: 28px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--verify);
+  border-radius: 8px;
+  background: var(--verify-dim);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: normal;
+  animation: convo-in .28s ease;
+}
+#pilot-confirmation.is-visible::before {
+  content: "\2713";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--verify);
+  border-radius: 50%;
+  color: var(--verify);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+#pilot-confirmation.is-error {
+  border-color: var(--mismatch);
+  background: var(--surface);
+}
+#pilot-confirmation.is-error::before {
+  content: "!";
+  border-color: var(--mismatch);
+  color: var(--mismatch);
+}
 .convo-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
 .convo-next { min-height: 44px; }
 .convo-back,
@@ -1019,6 +1069,7 @@ p.kit-feedback {
 @media (prefers-reduced-motion: reduce) {
   .convo-step.is-active { animation: none; }
   .convo-progress-fill { transition: none; }
+  #pilot-confirmation.is-visible { animation: none; }
 }
 
 /* Audit fix E5: classes moved out of inline style attributes so the pages
