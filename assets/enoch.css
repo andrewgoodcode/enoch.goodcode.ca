@@ -294,6 +294,7 @@
       }
       .receipt-row:last-child { border-bottom: 0; }
       .receipt-row dt { color: var(--on-dark-faint); margin: 0; }
+      .receipt-panel .receipt-row dt, .receipt-panel .receipt-flow .arrow, .receipt-panel .hash .sep { color: var(--on-dark-muted); }
       .receipt-row dd { margin: 0; color: #cfdcd6; text-align: right; overflow-wrap: anywhere; }
       .receipt-row dd.match { color: var(--verify-on-dark); }
       .receipt-flow {
@@ -823,7 +824,7 @@
       .cookie-settings { background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 8px 0; text-decoration: underline; }
 
       /* Audit fix B1: the receipt is labelled illustrative at the top. */
-      .receipt-notice { margin: 0 0 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--verify); }
+      .receipt-notice { margin: 0 0 12px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--verify-on-dark); }
 
       /* Kit form styles, shared by both pages. */
 
