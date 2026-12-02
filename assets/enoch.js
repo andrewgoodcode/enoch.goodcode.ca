@@ -141,14 +141,14 @@
 
 (function () {
   'use strict';
-  /* Audit fix B8: diagram zoom toggle. */
-  document.querySelectorAll('.diagram-zoom').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var wrap = document.getElementById(btn.getAttribute('aria-controls'));
+  /* Diagram zoom slider: diagrams default to 100% of their parent; the slider enlarges. */
+  document.querySelectorAll('.diagram-zoom-slider').forEach(function (slider) {
+    slider.addEventListener('input', function () {
+      var wrap = document.getElementById(slider.getAttribute('data-target'));
       if (!wrap) return;
-      var zoomed = wrap.classList.toggle('zoomed');
-      btn.setAttribute('aria-expanded', zoomed ? 'true' : 'false');
-      btn.textContent = zoomed ? 'Zoom out' : 'Zoom in';
+      wrap.style.setProperty('--diagram-zoom', slider.value / 100);
+      var value = slider.closest('.diagram-tools').querySelector('.diagram-zoom-value');
+      if (value) value.textContent = slider.value + '%';
     });
   });
   /* Audit fix B4: reopen the consent banner from the footer link. */

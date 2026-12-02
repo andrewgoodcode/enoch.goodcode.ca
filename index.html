@@ -684,7 +684,7 @@
   <g id="particles"></g>
 </svg>
           </div>
-          <div class="diagram-tools"><button type="button" class="diagram-zoom" aria-controls="diagram-scroll" aria-expanded="false">Zoom in</button><p class="diagram-note">Scroll sideways to read the diagram on a phone. Zoom in to enlarge it.</p></div>
+          <div class="diagram-tools"><label class="diagram-zoom-label" for="diagram-zoom">Zoom <input type="range" class="diagram-zoom-slider" id="diagram-zoom" data-target="diagram-scroll" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="diagram-zoom">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
           <p class="fig-note">FIG. 02 &middot; Animated data flow. Speeds reflect relative read/write frequency per source.</p>
           <p class="fig-note">The diagram shows records flowing from your internal and external systems, through bridge modules and classification, into a private Hedera instance inside your environment. Only verification hashes cross to the public mainnet, where anyone can verify them. No private data leaves your environment.</p>
         </div>
@@ -906,7 +906,7 @@
 
 
             </div>
-          <div class="diagram-tools"><button type="button" class="diagram-zoom" aria-controls="connector-scroll" aria-expanded="false">Zoom in</button><p class="diagram-note">Scroll sideways to read the diagram on a phone. Zoom in to enlarge it.</p></div>
+          <div class="diagram-tools"><label class="diagram-zoom-label" for="connector-zoom">Zoom <input type="range" class="diagram-zoom-slider" id="connector-zoom" data-target="connector-scroll" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="connector-zoom">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
           <p class="fig-note fig-note-tight">FIG. 03 &middot; Pilot structure. Smaller diagrams, same information.</p>
           <p class="fig-note">Four steps: you show us where the records live, we build the connector and you approve it, you test it by verifying the proofs yourself, then it runs and joins the module library.</p>
         </div>
