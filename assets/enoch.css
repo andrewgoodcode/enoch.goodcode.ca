@@ -730,7 +730,7 @@
       #how-it-works .section-intro { max-width: 980px; }
       /* Round 2: the architecture label is #E5E7EB on the dark panel; keep it ink on the light surface. */
       @media (prefers-color-scheme: light) {
-        #diagram .arch-label { fill: var(--ink); }
+        .arch-diagram .arch-label { fill: var(--ink); }
       }
       /* Round 2: hamburger menu below 1024px. */
       .nav-burger { display: none; align-items: center; justify-content: center; flex-direction: column; gap: 6px; width: 44px; height: 44px; padding: 0; background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; cursor: pointer; }

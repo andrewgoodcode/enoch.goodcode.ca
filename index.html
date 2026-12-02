@@ -372,7 +372,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>Enoch | Tamper-evident records for regulated enterprises</title>
-    <link rel="stylesheet" href="/assets/enoch.css?v=defcd358" />
+    <link rel="stylesheet" href="/assets/enoch.css?v=c1594748" />
   <!-- Google Analytics loads only after consent, see /assets/consent.js (audit fix B4) -->
   <script src="/assets/consent.js?v=a09cc86b"></script>
   </head>
@@ -496,21 +496,17 @@
           <div class="section-head"><span class="section-index">02</span><span class="section-sep" aria-hidden="true">/</span><p class="section-label">System architecture</p></div>
           <h2 id="arch-title">How the pieces connect</h2>
           <p class="section-intro">In the planned deployment, connectors feed the private Hedera instance through bridge modules. The attestation service batches proofs to the public ledger. Anyone verifies independently. The published list of source types is not ready yet: eight source types are planned, and the list will be published here when it is final, with the bridge module for each one. No source type is named here until that list exists.</p>
-          <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll">
-            <svg viewBox="-90 0 2100 900" role="img" aria-label="Enoch system architecture diagram" id="diagram">
+          <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll-1">
+            <svg viewBox="-90 0 790 900" role="img" aria-label="Enoch system architecture diagram, panel 1 of 3: sources and bridge modules" id="diagram-1">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
     </marker>
   </defs>
 
   <!-- ============ TRUST BOUNDARY ============ -->
-  <rect x="290" y="60" width="1310" height="780" rx="12" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="14 8" opacity="0.6"/>
+  <path d="M 290 60 L 700 60 M 290 840 L 700 840 M 290 60 L 290 840" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="14 8" opacity="0.6"/>
   <text x="310" y="92" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="3" fill="var(--muted)">PRIVATE</text>
-
-  <text x="1660" y="92" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="3" fill="var(--muted)">PUBLIC</text>
-  <text x="1660" y="118" font-size="12" fill="var(--muted)">No private data here.</text>
-  <text x="1660" y="136" font-size="12" fill="var(--muted)">Verification hashes only.</text>
 
   <!-- ============ SOURCES (8 independent) ============ -->
   <g id="sources" font-family="IBM Plex Sans, sans-serif">
@@ -578,6 +574,31 @@
   <!-- library -> bridges connector -->
   <line x1="450" y1="230" x2="450" y2="330" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="6 4"/>
 
+  <!-- ============ CONTINUES TO PANEL 2 ============ -->
+  <g stroke="var(--hairline)" stroke-width="2" fill="none">
+    <line x1="560" y1="450" x2="700" y2="450" marker-end="url(#arrow1)"/>
+  </g>
+  <!-- particles layer (populated by JS) -->
+  <g id="particles-1"></g>
+</svg>
+          </div>
+          <div class="diagram-tools"><label class="diagram-zoom-label" for="diagram-zoom-1">Zoom <input type="range" class="diagram-zoom-slider" id="diagram-zoom-1" data-target="diagram-scroll-1" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="diagram-zoom-1">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
+          <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll-2">
+            <svg viewBox="640 0 760 900" role="img" aria-label="Enoch system architecture diagram, panel 2 of 3: classification, private ledger, key custody, and secure outbound APIs" id="diagram-2">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+  </defs>
+
+  <!-- ============ TRUST BOUNDARY ============ -->
+  <path d="M 640 60 L 1400 60 M 640 840 L 1400 840" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="14 8" opacity="0.6"/>
+
+  <!-- ============ FROM PANEL 1 ============ -->
+  <g stroke="var(--hairline)" stroke-width="2" fill="none">
+    <line x1="640" y1="450" x2="660" y2="450" marker-end="url(#arrow2)"/>
+  </g>
+
   <!-- ============ CLASSIFICATION ============ -->
   <g id="classification">
     <rect x="660" y="360" width="220" height="180" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
@@ -608,6 +629,61 @@
   </g>
   <line x1="1110" y1="240" x2="1110" y2="300" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="6 4"/>
 
+  <!-- ============ 3 APIs ============ -->
+  <g id="apis" font-family="IBM Plex Sans, sans-serif">
+    <g>
+      <rect x="980" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5"/>
+      <text x="1040" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Audit</text>
+      <text x="1040" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">API</text>
+    </g>
+    <g>
+      <rect x="1050" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5" transform="translate(70,0)"/>
+      <text x="1180" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Query</text>
+      <text x="1180" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">API</text>
+    </g>
+    <g>
+      <rect x="980" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5" transform="translate(280,0)"/>
+      <text x="1320" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Reports</text>
+      <text x="1320" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">auto-generated</text>
+    </g>
+  </g>
+  <text x="980" y="650" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2" fill="#E5E7EB" class="arch-label">SECURE OUTBOUND APIs</text>
+
+  <!-- ============ STATIC CONNECTORS ============ -->
+  <g stroke="var(--hairline)" stroke-width="2" fill="none">
+    <!-- classification -> private hedera -->
+    <line x1="880" y1="450" x2="980" y2="450"/>
+    <!-- private hedera -> APIs -->
+    <line x1="1040" y1="600" x2="1040" y2="660" stroke="var(--hairline)"/>
+    <line x1="1110" y1="600" x2="1180" y2="660" stroke="var(--hairline)"/>
+    <line x1="1180" y1="600" x2="1320" y2="660" stroke="var(--hairline)"/>
+    <!-- private hedera -> attestation, continues to panel 3 -->
+    <line x1="1240" y1="450" x2="1400" y2="450" marker-end="url(#arrow2)"/>
+  </g>
+  <!-- particles layer (populated by JS) -->
+  <g id="particles-2"></g>
+</svg>
+          </div>
+          <div class="diagram-tools"><label class="diagram-zoom-label" for="diagram-zoom-2">Zoom <input type="range" class="diagram-zoom-slider" id="diagram-zoom-2" data-target="diagram-scroll-2" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="diagram-zoom-2">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
+          <div class="arch-diagram diagram-scroll arch-diagram-frame" id="diagram-scroll-3">
+            <svg viewBox="1320 0 690 900" role="img" aria-label="Enoch system architecture diagram, panel 3 of 3: attestation, public ledger, and verifier" id="diagram-3">
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="context-stroke" stroke-width="1.5" />
+    </marker>
+  </defs>
+
+  <!-- ============ TRUST BOUNDARY ============ -->
+  <path d="M 1320 60 L 1600 60 M 1320 840 L 1600 840 M 1600 60 L 1600 840" fill="none" stroke="var(--faint)" stroke-width="2" stroke-dasharray="14 8" opacity="0.6"/>
+  <text x="1660" y="92" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="3" fill="var(--muted)">PUBLIC</text>
+  <text x="1660" y="118" font-size="12" fill="var(--muted)">No private data here.</text>
+  <text x="1660" y="136" font-size="12" fill="var(--muted)">Verification hashes only.</text>
+
+  <!-- ============ FROM PANEL 2 ============ -->
+  <g stroke="var(--hairline)" stroke-width="2" fill="none">
+    <line x1="1320" y1="450" x2="1340" y2="450" marker-end="url(#arrow3)"/>
+  </g>
+
   <!-- ============ ATTESTATION SERVICE ============ -->
   <g id="attestation">
     <rect x="1340" y="360" width="220" height="180" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
@@ -635,58 +711,27 @@
     <text x="1770" y="744" text-anchor="middle" font-size="11" fill="var(--muted)">no trust in Enoch required</text>
   </g>
 
-  <!-- ============ 3 APIs ============ -->
-  <g id="apis" font-family="IBM Plex Sans, sans-serif">
-    <g>
-      <rect x="980" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5"/>
-      <text x="1040" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Audit</text>
-      <text x="1040" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">API</text>
-    </g>
-    <g>
-      <rect x="1050" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5" transform="translate(70,0)"/>
-      <text x="1180" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Query</text>
-      <text x="1180" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">API</text>
-    </g>
-    <g>
-      <rect x="980" y="660" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--hairline)" stroke-width="1.5" transform="translate(280,0)"/>
-      <text x="1320" y="692" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Reports</text>
-      <text x="1320" y="712" text-anchor="middle" font-size="11" fill="var(--muted)">auto-generated</text>
-    </g>
-  </g>
-  <text x="980" y="650" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2" fill="#E5E7EB" class="arch-label">SECURE OUTBOUND APIs</text>
-
   <!-- ============ STATIC CONNECTORS ============ -->
   <g stroke="var(--hairline)" stroke-width="2" fill="none">
-    <!-- bridges -> classification -->
-    <line x1="560" y1="450" x2="660" y2="450"/>
-    <!-- classification -> private hedera -->
-    <line x1="880" y1="450" x2="980" y2="450"/>
-    <!-- private hedera -> attestation (both private) -->
-    <line x1="1240" y1="450" x2="1340" y2="450"/>
     <!-- attestation -> public ledger (hashes cross the trust boundary) -->
     <line x1="1560" y1="450" x2="1660" y2="450" stroke="var(--verify)" stroke-width="2.5"/>
     <!-- public ledger -> verifier (query path) -->
     <path d="M 1770 540 L 1770 640" stroke="var(--verify)" stroke-dasharray="8 5"/>
     <!-- verifier return (conceptual loop back) -->
     <path d="M 1660 705 L 1560 705 L 1560 480" stroke="var(--verify)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.5"/>
-    <!-- private hedera -> APIs -->
-    <line x1="1040" y1="600" x2="1040" y2="660" stroke="var(--hairline)"/>
-    <line x1="1110" y1="600" x2="1180" y2="660" stroke="var(--hairline)"/>
-    <line x1="1180" y1="600" x2="1320" y2="660" stroke="var(--hairline)"/>
   </g>
   <g stroke="var(--accent)" stroke-width="1.5">
     <line x1="1540" y1="298" x2="1596" y2="442"/>
     <circle cx="1600" cy="446" r="3" fill="var(--accent)" stroke="none"/>
   </g>
   <text x="1500" y="288" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)">hashes cross here</text>
-
   <!-- particles layer (populated by JS) -->
-  <g id="particles"></g>
+  <g id="particles-3"></g>
 </svg>
           </div>
-          <div class="diagram-tools"><label class="diagram-zoom-label" for="diagram-zoom">Zoom <input type="range" class="diagram-zoom-slider" id="diagram-zoom" data-target="diagram-scroll" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="diagram-zoom">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
+          <div class="diagram-tools"><label class="diagram-zoom-label" for="diagram-zoom-3">Zoom <input type="range" class="diagram-zoom-slider" id="diagram-zoom-3" data-target="diagram-scroll-3" min="100" max="300" step="25" value="100" aria-label="Diagram zoom"></label><output class="diagram-zoom-value" for="diagram-zoom-3">100%</output><p class="diagram-note">Drag the slider to enlarge the diagram. Scroll sideways to read it on a phone.</p></div>
           <p class="fig-note">FIG. 02 &middot; Animated data flow. Speeds reflect relative read/write frequency per source.</p>
-          <p class="fig-note">The diagram shows records flowing from your internal and external systems, through bridge modules and classification, into a private Hedera instance inside your environment. Only verification hashes cross to the public mainnet, where anyone can verify them. No private data leaves your environment.</p>
+          <p class="fig-note">The three panels show records flowing from your internal and external systems, through bridge modules and classification, into a private Hedera instance inside your environment. Only verification hashes cross to the public mainnet, where anyone can verify them. No private data leaves your environment.</p>
         </div>
       </section>
 
@@ -1149,7 +1194,7 @@
         <p>This is the source for this website. The Community Version product code is not released yet and has no release date.</p>
       </div>
     </footer>
-  <script src="/assets/diagram.js?v=f65eac61"></script>
+  <script src="/assets/diagram.js?v=d4b3beb1"></script>
 
 
     <script src="/assets/enoch.js?v=81313ed6" defer></script>

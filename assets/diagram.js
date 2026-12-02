@@ -35,8 +35,6 @@
   // Expose for console tuning: e.g. SPEEDS.devices = 0.8
   window.ENOCH_SPEEDS = SPEEDS;
 
-  var svg = document.getElementById('diagram');
-  var layer = document.getElementById('particles');
   var NS = 'http://www.w3.org/2000/svg';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) return;
@@ -53,22 +51,10 @@
     accent: varColor('--accent', '#2b6cb0')
   };
 
-  // Source node anchor points: [x1, yCenter] -> bridge hub [x2, y2]
-  var SOURCES = [
-    { key: 'staff',           x1: 240, y1: 148, x2: 340, y2: 400 },
-    { key: 'associates',      x1: 240, y1: 236, x2: 340, y2: 420 },
-    { key: 'management',      x1: 240, y1: 324, x2: 340, y2: 440 },
-    { key: 'stakeholders',    x1: 240, y1: 412, x2: 340, y2: 460 },
-    { key: 'internalSystems', x1: 240, y1: 500, x2: 340, y2: 480 },
-    { key: 'externalSystems', x1: 240, y1: 588, x2: 340, y2: 500 },
-    { key: 'documentation',   x1: 240, y1: 676, x2: 340, y2: 520 },
-    { key: 'devices',         x1: 240, y1: 764, x2: 340, y2: 540 }
-  ];
-
   var particles = [];
 
-  function addParticle(x1, y1, x2, y2, duration, color, r, reverse) {
-    if (!duration || duration <= 0) return;
+  function addParticle(layer, x1, y1, x2, y2, duration, color, r, reverse) {
+    if (!layer || !duration || duration <= 0) return;
     var c = document.createElementNS(NS, 'circle');
     c.setAttribute('r', r || 4);
     c.setAttribute('fill', color);
@@ -82,38 +68,66 @@
     });
   }
 
+  // --- Panel 1: sources, bridge modules, module library ---
+  var layer1 = document.getElementById('particles-1');
+
+  // Source node anchor points: [x1, yCenter] -> bridge hub [x2, y2]
+  var SOURCES = [
+    { key: 'staff',           x1: 240, y1: 148, x2: 340, y2: 400 },
+    { key: 'associates',      x1: 240, y1: 236, x2: 340, y2: 420 },
+    { key: 'management',      x1: 240, y1: 324, x2: 340, y2: 440 },
+    { key: 'stakeholders',    x1: 240, y1: 412, x2: 340, y2: 460 },
+    { key: 'internalSystems', x1: 240, y1: 500, x2: 340, y2: 480 },
+    { key: 'externalSystems', x1: 240, y1: 588, x2: 340, y2: 500 },
+    { key: 'documentation',   x1: 240, y1: 676, x2: 340, y2: 520 },
+    { key: 'devices',         x1: 240, y1: 764, x2: 340, y2: 540 }
+  ];
+
   // --- Sources: bidirectional (outbound fast-ish, inbound return) ---
   SOURCES.forEach(function (s) {
     var d = SPEEDS[s.key];
     // outbound: source -> bridge
-    addParticle(s.x1, s.y1, s.x2, s.y2, d, C.ink, 4, false);
-    addParticle(s.x1, s.y1, s.x2, s.y2, d * 1.35, C.ink, 3, false);
+    addParticle(layer1, s.x1, s.y1, s.x2, s.y2, d, C.ink, 4, false);
+    addParticle(layer1, s.x1, s.y1, s.x2, s.y2, d * 1.35, C.ink, 3, false);
     // inbound: bridge -> source (receive path)
-    addParticle(s.x2, s.y2, s.x1, s.y1, d * 1.6, C.muted, 3, false);
+    addParticle(layer1, s.x2, s.y2, s.x1, s.y1, d * 1.6, C.muted, 3, false);
   });
 
-  // --- Core pipeline ---
-  addParticle(560, 450, 660, 450, SPEEDS.bridgeToClass, C.ink, 4);
-  addParticle(880, 450, 980, 450, SPEEDS.classToHedera, C.ink, 4);
-  addParticle(1240, 450, 1340, 450, SPEEDS.hederaToAttest, C.ink, 4);
-  addParticle(1240, 450, 1340, 450, SPEEDS.hederaToAttest * 1.4, C.ink, 3);
-  addParticle(1560, 450, 1660, 450, SPEEDS.attestToPublic, C.verify, 5);
-  addParticle(1560, 450, 1660, 450, SPEEDS.attestToPublic * 1.5, C.verify, 3);
-
-  // --- Verify path: ledger -> verifier (query), verifier -> ledger edge (return) ---
-  addParticle(1770, 540, 1770, 640, SPEEDS.verifyQuery, C.verify, 4);
-  // return arc approximated as two segments
-  addParticle(1660, 705, 1560, 705, SPEEDS.verifyReturn, C.verify, 3);
-  addParticle(1560, 705, 1560, 480, SPEEDS.verifyReturn, C.verify, 3);
-
-  // --- APIs ---
-  addParticle(1040, 600, 1040, 660, SPEEDS.apiAudit, C.muted, 3);
-  addParticle(1110, 600, 1180, 660, SPEEDS.apiQuery, C.muted, 3);
-  addParticle(1180, 600, 1320, 660, SPEEDS.apiReports, C.muted, 3);
+  // --- Core pipeline, panel 1: bridges -> panel edge (continues in panel 2) ---
+  addParticle(layer1, 560, 450, 700, 450, SPEEDS.bridgeToClass, C.ink, 4);
 
   // --- Module library pulse (satellite shimmer) ---
   // Represented as a slow particle along the library->bridge connector
-  addParticle(450, 230, 450, 330, SPEEDS.libraryPulse, C.muted, 3);
+  addParticle(layer1, 450, 230, 450, 330, SPEEDS.libraryPulse, C.muted, 3);
+
+  // --- Panel 2: classification, private ledger, key custody, APIs ---
+  var layer2 = document.getElementById('particles-2');
+
+  // --- Core pipeline, panel 2: panel edge -> classification, then onward ---
+  addParticle(layer2, 640, 450, 660, 450, SPEEDS.bridgeToClass, C.ink, 4);
+  addParticle(layer2, 880, 450, 980, 450, SPEEDS.classToHedera, C.ink, 4);
+  addParticle(layer2, 1240, 450, 1400, 450, SPEEDS.hederaToAttest, C.ink, 4);
+  addParticle(layer2, 1240, 450, 1400, 450, SPEEDS.hederaToAttest * 1.4, C.ink, 3);
+
+  // --- APIs ---
+  addParticle(layer2, 1040, 600, 1040, 660, SPEEDS.apiAudit, C.muted, 3);
+  addParticle(layer2, 1110, 600, 1180, 660, SPEEDS.apiQuery, C.muted, 3);
+  addParticle(layer2, 1180, 600, 1320, 660, SPEEDS.apiReports, C.muted, 3);
+
+  // --- Panel 3: attestation, public ledger, verifier ---
+  var layer3 = document.getElementById('particles-3');
+
+  // --- Core pipeline, panel 3: panel edge -> attestation, then to public ---
+  addParticle(layer3, 1320, 450, 1340, 450, SPEEDS.hederaToAttest, C.ink, 4);
+  addParticle(layer3, 1320, 450, 1340, 450, SPEEDS.hederaToAttest * 1.4, C.ink, 3);
+  addParticle(layer3, 1560, 450, 1660, 450, SPEEDS.attestToPublic, C.verify, 5);
+  addParticle(layer3, 1560, 450, 1660, 450, SPEEDS.attestToPublic * 1.5, C.verify, 3);
+
+  // --- Verify path: ledger -> verifier (query), verifier -> ledger edge (return) ---
+  addParticle(layer3, 1770, 540, 1770, 640, SPEEDS.verifyQuery, C.verify, 4);
+  // return arc approximated as two segments
+  addParticle(layer3, 1660, 705, 1560, 705, SPEEDS.verifyReturn, C.verify, 3);
+  addParticle(layer3, 1560, 705, 1560, 480, SPEEDS.verifyReturn, C.verify, 3);
 
   var last = performance.now();
   function frame(now) {
